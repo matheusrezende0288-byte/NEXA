@@ -1,0 +1,9493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!-- NEXA Launcher Web Edition 0.1.0 | GitHub Pages -->
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color"
+      content="#f4f6f8">
+
+<title>NEXA Launcher</title>
+
+
+<style>
+/* NOVA PAINT */
+
+.paint-window {
+  width: min(850px, 90vw);
+}
+
+.paint-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.paint-tools button {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.paint-tools button.active {
+  background: var(--accent);
+  color: white;
+}
+
+.paint-color {
+  width: 42px;
+  height: 38px;
+  padding: 2px;
+}
+
+.paint-size {
+  width: 100px;
+}
+
+#simplePaint {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  touch-action: none;
+  cursor: crosshair;
+}
+:root {
+
+  --bg:#f4f6f8;
+  --panel:#ffffff;
+  --panel2:#eef1f4;
+
+  --accent:#3578ff;
+
+  --text:#18202a;
+  --muted:#7c8794;
+
+  --border:rgba(20,30,45,.10);
+
+  --shadow:
+    0 15px 45px rgba(20,30,45,.12);
+
+}
+
+
+body.dark {
+
+  --bg:#0f1318;
+  --panel:#171d24;
+  --panel2:#202832;
+
+  --accent:#6d9cff;
+
+  --text:#f1f4f8;
+  --muted:#929eab;
+
+  --border:rgba(255,255,255,.09);
+
+  --shadow:
+    0 15px 45px rgba(0,0,0,.38);
+
+}
+
+
+body.wallpaper-dark {
+
+  --panel:#ffffff;
+  --panel2:#f1f3f6;
+
+  --text:#17202a;
+  --muted:#66717d;
+
+  --border:rgba(20,30,45,.13);
+
+  --shadow:
+    0 15px 45px rgba(0,0,0,.25);
+
+}
+
+body.wallpaper-dark .topbar {
+  background:rgba(255,255,255,.90);
+}
+
+body.wallpaper-dark .welcome {
+  background:rgba(255,255,255,.88);
+}
+
+body.wallpaper-dark .window {
+  background:rgba(255,255,255,.96);
+}
+
+body.wallpaper-dark .floor:hover {
+  background:rgba(255,255,255,.95);
+}
+
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+
+  min-height:100vh;
+  min-height:100dvh;
+  height:100vh;
+  height:100dvh;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(53,120,255,.08),
+      transparent 32%
+    ),
+    var(--bg);
+
+  color:var(--text);
+
+  overflow:hidden;
+
+  transition:
+    background .25s ease,
+    color .25s ease;
+
+}
+
+
+.wallpaper-layer {
+
+  position:fixed;
+  inset:0;
+  z-index:-1;
+
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+
+  opacity:0;
+
+  transition:
+    opacity .25s ease,
+    background-color .25s ease;
+
+}
+
+body.wallpaper-active {
+  background:var(--bg);
+}
+
+body.wallpaper-active .wallpaper-layer {
+  opacity:1;
+}
+
+body.wallpaper-active::before {
+
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  z-index:-1;
+
+  background:rgba(255,255,255,.08);
+
+  pointer-events:none;
+
+}
+
+body.dark.wallpaper-active::before {
+  background:rgba(0,0,0,.25);
+}
+
+
+.topbar {
+
+  position:fixed;
+
+  top:0;
+  left:0;
+  right:0;
+
+  height:64px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 20px;
+
+  background:rgba(255,255,255,.82);
+
+  backdrop-filter:blur(18px);
+
+  border-bottom:
+    1px solid var(--border);
+
+  z-index:20;
+
+  transition:.25s;
+
+}
+
+body.dark .topbar {
+  background:rgba(15,19,24,.88);
+}
+
+.brand {
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+}
+
+.logo {
+
+  width:34px;
+  height:34px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:10px;
+
+  background:
+    rgba(53,120,255,.09);
+
+  border:
+    1px solid rgba(53,120,255,.16);
+
+  color:var(--accent);
+
+  font-weight:800;
+  font-size:15px;
+
+}
+
+.brand-name {
+
+  font-size:16px;
+  font-weight:750;
+  letter-spacing:.4px;
+
+}
+
+.brand-sub {
+
+  font-size:10px;
+  color:var(--muted);
+  margin-top:1px;
+
+}
+
+.time-box {
+  text-align:right;
+}
+
+#clock {
+  font-size:16px;
+  font-weight:750;
+}
+
+#date {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+
+.nova-search {
+
+  position:fixed;
+
+  top:76px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:min(420px,65vw);
+  height:42px;
+
+  display:flex;
+  align-items:center;
+
+  background:rgba(255,255,255,.94);
+
+  border:
+    1px solid rgba(20,30,45,.10);
+
+  border-radius:14px;
+
+  box-shadow:
+    0 10px 30px rgba(20,30,45,.10);
+
+  z-index:25;
+
+}
+
+body.dark .nova-search {
+
+  background:rgba(23,29,36,.96);
+
+  border-color:
+    rgba(255,255,255,.09);
+
+}
+
+.search-icon {
+
+  margin-left:13px;
+
+  font-size:20px;
+
+  color:var(--muted);
+
+}
+
+.nova-search input {
+
+  flex:1;
+
+  height:100%;
+
+  border:0;
+  outline:0;
+
+  background:transparent;
+
+  padding:0 10px;
+
+  color:var(--text);
+
+  font-size:13px;
+
+}
+
+.nova-search input::placeholder {
+  color:var(--muted);
+}
+
+.nova-search button {
+
+  width:35px;
+  height:33px;
+
+  margin-right:4px;
+
+  border:0;
+
+  border-radius:10px;
+
+  background:var(--accent);
+
+  color:white;
+
+  font-size:17px;
+
+  cursor:pointer;
+
+}
+
+.search-results {
+
+  display:none;
+
+  position:fixed;
+
+  top:124px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:min(420px,65vw);
+
+  background:var(--panel);
+
+  border:
+    1px solid var(--border);
+
+  border-radius:14px;
+
+  padding:6px;
+
+  box-shadow:
+    0 15px 40px rgba(20,30,45,.15);
+
+  z-index:24;
+
+}
+
+.search-item {
+
+  width:100%;
+
+  display:flex;
+  align-items:center;
+
+  gap:12px;
+
+  padding:10px;
+
+  border:0;
+  border-radius:10px;
+
+  background:transparent;
+
+  color:var(--text);
+
+  text-align:left;
+
+  font-size:13px;
+
+  cursor:pointer;
+
+}
+
+.search-item:hover {
+  background:var(--panel2);
+}
+
+.search-item-icon {
+
+  width:28px;
+  height:28px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:8px;
+
+  background:var(--panel2);
+
+  color:var(--accent);
+
+}
+
+.no-result {
+
+  padding:14px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:12px;
+
+}
+
+
+.main {
+
+  min-height:100vh;
+
+  padding-top:64px;
+
+}
+
+
+.building {
+
+  position:fixed;
+
+  left:20px;
+  top:88px;
+  bottom:max(12px, env(safe-area-inset-bottom));
+
+  width:52px;
+  max-height:calc(100dvh - 110px);
+  overflow-y:auto;
+  overflow-x:hidden;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:14px;
+
+  z-index:10;
+
+}
+
+.floor {
+
+  width:52px;
+  height:52px;
+  min-height:52px;
+
+  border:
+    1px solid transparent;
+
+  background:transparent;
+
+  border-radius:15px;
+
+  color:var(--accent);
+
+  display:grid;
+  place-items:center;
+
+  cursor:pointer;
+
+  transition:.16s;
+
+}
+
+.floor:hover {
+
+  transform:scale(1.07);
+
+  background:rgba(255,255,255,.9);
+
+  border-color:
+    rgba(53,120,255,.13);
+
+  box-shadow:
+    0 8px 25px rgba(20,30,45,.10);
+
+}
+
+body.dark .floor:hover {
+
+  background:rgba(255,255,255,.07);
+
+  border-color:
+    rgba(109,156,255,.18);
+
+}
+
+body.wallpaper-dark .floor {
+  color:#3578ff;
+}
+
+.floor:active {
+  transform:scale(.91);
+}
+
+.floor-icon {
+
+  width:24px;
+  height:24px;
+
+  display:grid;
+  place-items:center;
+
+  color:var(--accent);
+
+  font-size:16px;
+
+}
+
+.floor-icon svg {
+
+  width:22px;
+  height:22px;
+
+}
+
+
+.content {
+
+  margin-left:92px;
+
+  padding:35px 25px;
+
+  min-height:
+    calc(100vh - 64px);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+}
+
+.welcome {
+
+  width:min(700px,100%);
+
+  padding:38px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:25px;
+
+  background:rgba(255,255,255,.76);
+
+  box-shadow:var(--shadow);
+
+  text-align:center;
+
+  backdrop-filter:blur(15px);
+
+  transition:.25s;
+
+}
+
+body.dark .welcome {
+  background:rgba(23,29,36,.82);
+}
+
+.welcome-badge {
+
+  display:inline-flex;
+
+  padding:6px 11px;
+
+  border-radius:999px;
+
+  background:
+    rgba(53,120,255,.07);
+
+  border:
+    1px solid rgba(53,120,255,.12);
+
+  color:var(--accent);
+
+  font-size:9px;
+
+  letter-spacing:1px;
+
+  text-transform:uppercase;
+
+  margin-bottom:16px;
+
+}
+
+.welcome h1 {
+
+  font-size:
+    clamp(28px,7vw,50px);
+
+  margin-bottom:12px;
+
+}
+
+.welcome h1 span {
+  color:var(--accent);
+}
+
+.welcome p {
+
+  max-width:540px;
+
+  margin:auto;
+
+  color:var(--muted);
+
+  line-height:1.6;
+
+  font-size:13px;
+
+}
+
+.status {
+
+  margin-top:25px;
+
+  display:flex;
+
+  justify-content:center;
+  gap:8px;
+
+  align-items:center;
+
+  font-size:10px;
+
+  color:var(--muted);
+
+}
+
+.status-dot {
+
+  width:6px;
+  height:6px;
+
+  border-radius:50%;
+
+  background:#35c978;
+
+  box-shadow:
+    0 0 10px rgba(53,201,120,.5);
+
+}
+
+
+.window {
+
+  position:fixed;
+
+  left:50%;
+  top:50%;
+
+  transform:
+    translate(-50%,-50%)
+    scale(.96);
+
+  width:min(460px,
+    calc(100vw - 110px));
+
+  max-height:80vh;
+
+  background:rgba(255,255,255,.96);
+
+  border:
+    1px solid var(--border);
+
+  border-radius:20px;
+
+  box-shadow:
+    0 25px 70px rgba(20,30,45,.20);
+
+  backdrop-filter:blur(25px);
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:.18s;
+
+  overflow:hidden;
+
+  z-index:30;
+
+}
+
+body.dark .window {
+
+  background:rgba(23,29,36,.97);
+
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.45);
+
+}
+
+.window.active {
+
+  opacity:1;
+
+  pointer-events:auto;
+
+  transform:
+    translate(-50%,-50%)
+    scale(1);
+
+}
+
+.window-header {
+
+  height:56px;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 17px;
+
+  border-bottom:
+    1px solid var(--border);
+
+}
+.window-header {
+  cursor:move;
+  user-select:none;
+  touch-action:none;
+}
+
+.window-controls {
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.window-control {
+  width:30px;
+  height:30px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.window-control:hover {
+  background:var(--panel2);
+  color:var(--text);
+}
+
+.window-control.close:hover {
+  background:#e5484d;
+  color:white;
+}
+.window-title {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:9px;
+
+  font-weight:700;
+
+  font-size:13px;
+
+}
+
+.close {
+
+  width:31px;
+  height:31px;
+
+  border:0;
+  border-radius:9px;
+
+  background:
+    rgba(20,30,45,.05);
+
+  color:var(--muted);
+
+  cursor:pointer;
+
+  font-size:17px;
+
+}
+
+body.dark .close {
+  background:rgba(255,255,255,.07);
+}
+
+.window-body {
+  padding:19px;
+}
+
+
+.calc-display {
+
+  width:100%;
+
+  min-height:72px;
+
+  display:flex;
+
+  align-items:end;
+  justify-content:end;
+
+  padding:14px;
+
+  border-radius:13px;
+
+  background:var(--panel2);
+
+  border:
+    1px solid var(--border);
+
+  font-size:27px;
+
+  font-weight:600;
+
+  overflow:hidden;
+
+  word-break:break-all;
+
+  margin-bottom:11px;
+
+}
+
+.calc-grid {
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(4,1fr);
+
+  gap:8px;
+
+}
+
+.calc-btn {
+
+  min-height:52px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:12px;
+
+  background:var(--panel2);
+
+  color:var(--text);
+
+  font-size:16px;
+
+  cursor:pointer;
+
+}
+
+.calc-btn.operator {
+  color:var(--accent);
+}
+
+.calc-btn.equal {
+
+  background:
+    rgba(53,120,255,.10);
+
+  color:var(--accent);
+
+  border-color:
+    rgba(53,120,255,.15);
+
+}
+
+
+.setting {
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  gap:12px;
+
+  padding:15px 3px;
+
+  border-bottom:
+    1px solid var(--border);
+
+  font-size:13px;
+
+}
+
+.setting:last-child {
+  border-bottom:0;
+}
+
+.setting-info {
+
+  display:flex;
+  flex-direction:column;
+
+  gap:4px;
+
+}
+
+.setting-info small {
+
+  color:var(--muted);
+
+  font-size:10px;
+
+}
+
+
+.switch {
+
+  width:42px;
+  height:23px;
+
+  border-radius:20px;
+
+  background:#dce1e6;
+
+  position:relative;
+
+  cursor:pointer;
+
+}
+
+body.dark .switch {
+  background:#353d47;
+}
+
+.switch::after {
+
+  content:"";
+
+  position:absolute;
+
+  width:17px;
+  height:17px;
+
+  border-radius:50%;
+
+  top:3px;
+  left:3px;
+
+  background:#9aa3ad;
+
+  transition:.2s;
+
+}
+
+.switch.active {
+
+  background:
+    rgba(53,120,255,.18);
+
+}
+
+.switch.active::after {
+
+  left:22px;
+
+  background:var(--accent);
+
+}
+
+
+.wallpaper-btn {
+
+  min-height:40px;
+
+  padding:0 13px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:11px;
+
+  background:var(--panel2);
+
+  color:var(--text);
+
+  font-size:10px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+}
+
+.wallpaper-btn.primary {
+
+  background:
+    rgba(53,120,255,.10);
+
+  color:var(--accent);
+
+  border-color:
+    rgba(53,120,255,.16);
+
+}
+
+.wallpaper-btn:active {
+  transform:scale(.97);
+}
+
+.wallpaper-actions {
+
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+}
+
+.wallpaper-color-row {
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  padding:10px 0;
+
+  color:var(--muted);
+
+  font-size:11px;
+
+}
+
+#wallpaperColor {
+
+  width:48px;
+  height:34px;
+
+  padding:0;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:9px;
+
+  background:transparent;
+
+  cursor:pointer;
+
+}
+
+.wallpaper-status {
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:9px;
+
+  margin-top:3px;
+
+}
+
+
+.storage-card {
+
+  padding:15px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:15px;
+
+  background:var(--panel2);
+
+  margin-bottom:14px;
+
+}
+
+.storage-top {
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+
+}
+
+.storage-title {
+
+  font-size:12px;
+  font-weight:750;
+
+}
+
+.storage-text {
+
+  margin-top:4px;
+
+  color:var(--muted);
+
+  font-size:9px;
+
+}
+
+.storage-size {
+
+  color:var(--accent);
+
+  font-size:11px;
+
+  font-weight:700;
+
+}
+
+.storage-bar {
+
+  height:7px;
+
+  margin-top:13px;
+
+  border-radius:10px;
+
+  background:
+    rgba(120,130,145,.16);
+
+  overflow:hidden;
+
+}
+
+.storage-progress {
+
+  height:100%;
+  width:0%;
+
+  border-radius:10px;
+
+  background:var(--accent);
+
+  transition:width .3s ease;
+
+}
+
+.file-actions {
+
+  display:grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:8px;
+
+  margin-bottom:13px;
+
+}
+
+.file-list {
+
+  max-height:38vh;
+
+  overflow-y:auto;
+
+}
+
+.file-item {
+
+  display:flex;
+
+  align-items:center;
+
+  gap:11px;
+
+  padding:11px;
+
+  margin-bottom:7px;
+
+  border:
+    1px solid var(--border);
+
+  border-radius:13px;
+
+  background:var(--panel);
+
+}
+
+.file-icon {
+
+  width:35px;
+  height:35px;
+
+  min-width:35px;
+
+  display:grid;
+  place-items:center;
+
+  border-radius:10px;
+
+  background:
+    rgba(53,120,255,.10);
+
+  color:var(--accent);
+
+  font-size:12px;
+
+  font-weight:700;
+
+}
+
+.file-info {
+
+  flex:1;
+  min-width:0;
+
+}
+
+.file-name {
+
+  font-size:10px;
+  font-weight:700;
+
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+
+}
+
+.file-meta {
+
+  margin-top:3px;
+
+  color:var(--muted);
+
+  font-size:8px;
+
+}
+
+.file-remove {
+
+  width:28px;
+  height:28px;
+
+  border:0;
+
+  border-radius:8px;
+
+  background:rgba(255,70,70,.08);
+
+  color:#e05252;
+
+  cursor:pointer;
+
+}
+
+.file-empty {
+
+  padding:25px 10px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:10px;
+
+}
+
+
+/* =========================
+   CÂMERA
+========================= */
+
+.camera-box {
+
+  position:relative;
+
+  width:100%;
+
+  aspect-ratio:4 / 3;
+
+  background:#080b0f;
+
+  border-radius:16px;
+
+  overflow:hidden;
+
+  border:1px solid var(--border);
+
+}
+
+#cameraVideo {
+
+  width:100%;
+  height:100%;
+
+  display:block;
+
+  object-fit:cover;
+
+}
+
+.camera-placeholder {
+
+  position:absolute;
+
+  inset:0;
+
+  display:flex;
+
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  padding:20px;
+
+  color:#fff;
+
+  background:#0b0e13;
+
+  font-size:11px;
+
+}
+
+.camera-status {
+
+  margin-top:10px;
+
+  min-height:28px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:9px;
+
+  line-height:1.4;
+
+}
+
+.camera-actions {
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:8px;
+
+  margin-top:10px;
+
+}
+
+.camera-capture {
+
+  grid-column:1 / -1;
+
+  min-height:48px;
+
+  border:0;
+
+  border-radius:13px;
+
+  background:var(--accent);
+
+  color:#fff;
+
+  font-weight:800;
+
+  cursor:pointer;
+
+}
+
+.camera-capture:disabled {
+
+  opacity:.45;
+
+  cursor:not-allowed;
+
+}
+
+
+/* =========================
+   GALERIA
+========================= */
+
+.gallery-actions {
+
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:8px;
+
+  margin-bottom:14px;
+
+}
+
+.gallery-grid {
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:8px;
+
+  max-height:46vh;
+
+  overflow-y:auto;
+
+}
+
+.gallery-item {
+
+  position:relative;
+
+  aspect-ratio:1;
+
+  border:0;
+
+  padding:0;
+
+  border-radius:13px;
+
+  overflow:hidden;
+
+  background:var(--panel2);
+
+  cursor:pointer;
+
+}
+
+.gallery-item img {
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  display:block;
+
+  transition:transform .18s;
+
+}
+
+.gallery-item:hover img {
+  transform:scale(1.04);
+}
+
+.gallery-delete {
+
+  position:absolute;
+
+  top:6px;
+  right:6px;
+
+  width:25px;
+  height:25px;
+
+  border:0;
+
+  border-radius:50%;
+
+  background:rgba(0,0,0,.65);
+
+  color:white;
+
+  font-size:14px;
+
+  cursor:pointer;
+
+}
+
+.gallery-empty {
+
+  grid-column:1 / -1;
+
+  padding:35px 10px;
+
+  text-align:center;
+
+  color:var(--muted);
+
+  font-size:10px;
+
+}
+
+
+.viewer {
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:200;
+
+  background:rgba(0,0,0,.88);
+
+  display:none;
+
+  align-items:center;
+  justify-content:center;
+
+  padding:25px;
+
+}
+
+.viewer.show {
+  display:flex;
+}
+
+.viewer img {
+
+  max-width:100%;
+  max-height:90vh;
+
+  border-radius:12px;
+
+  box-shadow:
+    0 20px 80px rgba(0,0,0,.6);
+
+}
+
+.viewer-close {
+
+  position:absolute;
+
+  top:18px;
+  right:18px;
+
+  width:40px;
+  height:40px;
+
+  border:0;
+
+  border-radius:12px;
+
+  background:rgba(255,255,255,.12);
+
+  color:white;
+
+  font-size:23px;
+
+  cursor:pointer;
+
+}
+
+.viewer-name {
+
+  position:absolute;
+
+  bottom:15px;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  max-width:80%;
+
+  color:white;
+
+  background:rgba(0,0,0,.55);
+
+  padding:7px 12px;
+
+  border-radius:9px;
+
+  font-size:9px;
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+
+}
+
+
+.notification-panel {
+
+  position:fixed;
+
+  top:74px;
+  right:18px;
+
+width:145px;
+
+  max-width:
+    calc(100vw - 36px);
+
+  max-height:70vh;
+
+  overflow-y:auto;
+
+  background:rgba(255,255,255,.96);
+
+  backdrop-filter:blur(22px);
+
+  border:
+    1px solid var(--border);
+
+  border-radius:18px;
+
+  box-shadow:
+    0 20px 55px rgba(20,30,45,.18);
+
+  padding:15px;
+
+  z-index:100;
+
+  display:none;
+
+}
+
+body.dark .notification-panel {
+  background:rgba(23,29,36,.97);
+}
+
+.notification-panel.show {
+  display:block;
+}
+
+.notification-header {
+
+  display:flex;
+
+  align-items:center;
+  justify-content:space-between;
+
+  margin-bottom:12px;
+
+}
+
+.notification-title {
+
+  font-size:15px;
+  font-weight:750;
+
+}
+
+.notification-clear {
+
+  border:0;
+  background:transparent;
+
+  color:var(--accent);
+
+  font-size:10px;
+
+  cursor:pointer;
+
+}
+
+.notification-item {
+
+  display:flex;
+
+  gap:11px;
+
+  padding:12px;
+
+  margin-bottom:8px;
+
+  background:var(--panel2);
+
+  border-radius:13px;
+
+}
+
+.notification-icon {
+
+  width:34px;
+  height:34px;
+
+  min-width:34px;
+
+  border-radius:10px;
+
+  background:
+    rgba(53,120,255,.10);
+
+  color:var(--accent);
+
+  display:grid;
+  place-items:center;
+
+  font-size:15px;
+  font-weight:700;
+
+}
+
+.notification-info {
+  min-width:0;
+}
+
+.notification-name {
+
+  font-size:11px;
+  font-weight:750;
+
+}
+
+.notification-text {
+
+  margin-top:4px;
+
+  color:var(--muted);
+
+  font-size:10px;
+
+  line-height:1.4;
+
+}
+
+.notification-time {
+
+  margin-top:5px;
+
+  color:#a0a8b2;
+
+  font-size:9px;
+
+}
+
+.notification-empty {
+
+  text-align:center;
+
+  padding:25px 10px;
+
+  color:var(--muted);
+
+  font-size:11px;
+
+}
+
+
+.footer {
+
+  position:fixed;
+
+  bottom:10px;
+  right:18px;
+
+  font-size:9px;
+
+  color:rgba(124,135,148,.55);
+
+  letter-spacing:.5px;
+
+}
+
+
+@media(max-width:600px) {
+
+  .topbar {
+
+    height:58px;
+    padding:0 15px;
+
+  }
+
+  .main {
+    padding-top:58px;
+  }
+
+  .brand-sub {
+    display:none;
+  }
+
+  .building {
+
+    left:12px;
+    top:78px;
+    bottom:max(12px, env(safe-area-inset-bottom));
+    width:48px;
+    max-height:calc(100dvh - 96px);
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding-bottom:8px;
+    scrollbar-width:none;
+
+  }
+
+  .building::-webkit-scrollbar {
+    display:none;
+  }
+
+  .floor {
+
+    width:48px;
+    height:48px;
+    min-height:48px;
+
+    border-radius:14px;
+
+  }
+
+  .content {
+
+    margin-left:75px;
+
+    padding:18px 12px;
+
+  }
+
+  .welcome {
+
+    padding:25px 17px;
+
+    border-radius:21px;
+
+  }
+
+  .window {
+
+    width:
+      calc(100vw - 92px);
+
+  }
+
+  .window-body {
+    padding:13px;
+  }
+
+  .calc-btn {
+    min-height:47px;
+  }
+
+  .nova-search {
+
+    width:
+      calc(100vw - 100px);
+
+  }
+
+  .search-results {
+
+    width:
+      calc(100vw - 100px);
+
+  }
+
+  .notification-panel {
+
+    top:68px;
+    right:12px;
+
+    width:
+      calc(100vw - 24px);
+
+  }
+
+  .gallery-grid {
+    grid-template-columns:repeat(3,1fr);
+  }
+
+}
+/* =========================
+   NOVA — MODO PAISAGEM
+========================= */
+
+@media (orientation: landscape) {
+
+  .building {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .main {
+    padding-top: 18px;
+  }
+
+  .welcome {
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+
+  .window {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+}
+
+
+/* Celulares em paisagem */
+
+@media (orientation: landscape) and (max-height: 600px) {
+
+  .topbar {
+    height: 48px;
+  }
+
+  .main {
+    padding-top: 12px;
+  }
+
+  .building {
+    max-height: calc(100vh - 65px);
+  }
+
+  .welcome {
+    padding: 18px;
+  }
+
+}
+
+
+/* Telas pequenas */
+
+@media (max-width: 700px) {
+
+  .building {
+    overflow-y: auto;
+  }
+
+  .window {
+    max-width: calc(100vw - 90px);
+  }
+
+}
+/* BEM-VINDO — desaparece após 5 segundos */
+
+.welcome {
+  animation: novaWelcomeOut 0.5s ease 5s forwards;
+}
+
+@keyframes novaWelcomeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+    visibility: hidden;
+  }
+}
+/* =========================
+   NOVA — CONFIGURAÇÕES DE WIDGETS
+========================= */
+
+.widgets-settings {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel2);
+}
+
+.widgets-settings-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.widgets-settings-description {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.widget-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.widget-toggle-text {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.widget-switch {
+  width: 46px;
+  height: 26px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--muted);
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.widget-switch::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: white;
+  transition: .2s;
+}
+
+.widget-switch.active {
+  background: var(--accent);
+}
+
+.widget-switch.active::after {
+  left: 23px;
+}
+/* =========================
+   NOVA — WIDGET RELÓGIO
+========================= */
+
+.nova-widgets {
+  display: none;
+  position: relative;
+  z-index: 5;
+  margin: 20px auto;
+  width: min(520px, 90%);
+}
+
+.nova-widgets.active {
+  display: block;
+}
+
+.clock-widget {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.clock-widget-time {
+  font-size: clamp(38px, 8vw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -2px;
+}
+
+.clock-widget-date {
+  margin-top: 9px;
+  font-size: 14px;
+  color: var(--muted);
+}
+/* =========================
+   NOVA — WIDGET MÓVEL
+========================= */
+
+.nova-widgets {
+  display: none;
+  position: relative;
+  z-index: 20;
+
+  width: 320px;
+  min-width: 180px;
+  max-width: 80vw;
+
+  margin: 20px;
+  cursor: grab;
+
+  touch-action: none;
+  user-select: none;
+}
+
+.nova-widgets.active {
+  display: block;
+}
+
+.nova-widgets.dragging {
+  cursor: grabbing;
+}
+
+.clock-widget {
+  width: 100%;
+  min-height: 110px;
+
+  padding: 22px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--panel);
+  box-shadow: var(--shadow);
+
+  text-align: center;
+
+  resize: both;
+  overflow: auto;
+}
+
+.clock-widget-time {
+  font-size: clamp(32px, 8vw, 64px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: -2px;
+}
+
+.clock-widget-date {
+  margin-top: 9px;
+  font-size: 14px;
+  color: var(--muted);
+}
+/* =========================
+   NOVA — WIDGET BATERIA
+========================= */
+
+.nova-battery-widget {
+  width: 260px;
+  min-width: 180px;
+  padding: 18px;
+  box-sizing: border-box;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: var(--panel);
+  box-shadow: var(--shadow);
+
+  color: var(--text);
+
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+
+  resize: both;
+  overflow: auto;
+}
+
+.nova-battery-widget.dragging {
+  cursor: grabbing;
+}
+
+.battery-title {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.battery-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.battery-percent {
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.battery-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 10px;
+  background: var(--panel2);
+  overflow: hidden;
+}
+
+.battery-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+  background: var(--accent);
+  transition: width .3s ease;
+}
+
+.battery-status {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+/* NOVA — BOTÕES DE ESCALA */
+
+.scale-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.scale-option {
+  min-width: 58px;
+  padding: 9px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--panel2);
+  color: var(--text);
+
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: .15s ease;
+}
+
+.scale-option:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.scale-option.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(53,120,255,.25);
+}
+/* NOVA — APLICAÇÃO DA ESCALA */
+
+body.nova-scale-80  { zoom: 0.80; }
+body.nova-scale-90  { zoom: 0.90; }
+body.nova-scale-100 { zoom: 1; }
+body.nova-scale-110 { zoom: 1.10; }
+body.nova-scale-120 { zoom: 1.20; }
+body.nova-scale-130 { zoom: 1.30; }
+body.nova-scale-140 { zoom: 1.40; }
+.window-minimized {
+  display:none !important;
+}
+.font-settings {
+  margin-top:18px;
+  padding:16px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel2);
+}
+
+.font-settings-title {
+  font-size:16px;
+  font-weight:600;
+  color:var(--text);
+  margin-bottom:6px;
+}
+
+.font-settings-description {
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+
+.font-options {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.font-option {
+  min-width:90px;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--panel);
+  color:var(--text);
+  cursor:pointer;
+  transition:.15s ease;
+}
+
+.font-option:hover {
+  transform:translateY(-1px);
+  border-color:var(--accent);
+}
+
+.font-option.active {
+  background:var(--accent);
+  color:white;
+  border-color:var(--accent);
+}
+body.nova-font-default {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+body.nova-font-modern {
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+body.nova-font-rounded {
+  font-family:
+    "Trebuchet MS",
+    Arial,
+    sans-serif;
+}
+
+body.nova-font-serif {
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+}
+
+body.nova-font-mono {
+  font-family:
+    "Courier New",
+    monospace;
+}
+/* NOVA — POSIÇÃO DO WIDGET DE BATERIA */
+
+.nova-battery-widget {
+  position: fixed;
+
+  top: 95px;
+  right: 25px;
+
+  width: 260px;
+  min-width: 180px;
+
+  padding: 18px;
+
+  box-sizing: border-box;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: var(--panel);
+  box-shadow: var(--shadow);
+
+  color: var(--text);
+
+  z-index: 40;
+
+  touch-action: none;
+  user-select: none;
+
+  cursor: grab;
+
+  resize: both;
+  overflow: auto;
+}
+
+.nova-battery-widget.dragging {
+  cursor: grabbing;
+}
+
+.battery-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.battery-icon {
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+
+  background: var(--panel2);
+  color: var(--accent);
+
+  flex-shrink: 0;
+}
+
+.battery-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.battery-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.battery-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.battery-status {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.battery-percent {
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.battery-bar {
+  width: 100%;
+  height: 6px;
+
+  margin-top: 13px;
+
+  border-radius: 10px;
+
+  background: var(--panel2);
+
+  overflow: hidden;
+}
+
+.battery-fill {
+  height: 100%;
+  width: 0%;
+
+  border-radius: 10px;
+
+  background: var(--accent);
+
+  transition: width .3s ease;
+}
+
+.battery-fill {
+  height: 100%;
+  width: 0%;
+
+  border-radius: 10px;
+
+  background: var(--accent);
+
+  transition: width .3s ease;
+}
+/* BARRA DE PORCENTAGEM DA BATERIA */
+
+#novaBatteryWidget .battery-bar {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 12px;
+
+  background: var(--panel2);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#novaBatteryWidget .battery-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+
+  background: var(--accent);
+  border-radius: 20px;
+
+  transition: width .3s ease;
+}
+#novaBatteryWidget .battery-bar {
+  display: block !important;
+  width: 100% !important;
+  height: 12px !important;
+  margin-top: 15px !important;
+
+  background: #cccccc !important;
+  border-radius: 20px !important;
+
+  overflow: hidden !important;
+}
+
+#novaBatteryWidget .battery-fill {
+  display: block !important;
+  height: 100% !important;
+  width: 0% !important;
+
+  background: #000000 !important;
+  border-radius: 20px !important;
+}
+/* =====================================
+   NEXA — SETUP
+===================================== */
+
+.nova-setup {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background:
+    radial-gradient(
+      circle at top,
+      #20252f 0%,
+      #0b0d11 55%,
+      #050608 100%
+    );
+
+  color: #fff;
+
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.nova-setup-box {
+  width: min(470px, 100%);
+  max-height: 90vh;
+
+  overflow: auto;
+
+  padding: 30px;
+
+  background: rgba(16, 18, 23, .96);
+
+  border: 1px solid #30343d;
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 30px 100px rgba(0,0,0,.6);
+}
+
+.nova-setup-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.nova-setup-logo {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 7px;
+}
+
+.nova-setup-subtitle {
+  margin-top: 6px;
+  color: #858b96;
+  font-size: 13px;
+}
+
+.nova-step h1,
+.nova-step h2 {
+  margin: 0 0 12px;
+}
+
+.nova-step h1 {
+  font-size: 26px;
+  text-align: center;
+}
+
+.nova-step h2 {
+  font-size: 23px;
+}
+
+.nova-step p {
+  color: #9ea5b0;
+  line-height: 1.5;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.nova-icon {
+  width: 64px;
+  height: 64px;
+
+  margin: 0 auto 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: #fff;
+  color: #090b0e;
+
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.nova-primary {
+  width: 100%;
+  min-height: 50px;
+
+  margin-top: 22px;
+
+  border: 0;
+  border-radius: 13px;
+
+  background: #fff;
+  color: #090b0e;
+
+  font-weight: 700;
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.nova-choice-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.nova-choice-grid button {
+  min-height: 65px;
+
+  padding: 12px 15px;
+
+  text-align: left;
+
+  background: #181b21;
+  color: #fff;
+
+  border: 1px solid #30343d;
+  border-radius: 13px;
+
+  cursor: pointer;
+}
+
+.nova-choice-grid button:hover {
+  border-color: #fff;
+}
+
+.nova-choice-grid strong {
+  display: block;
+  font-size: 15px;
+}
+
+.nova-choice-grid span {
+  display: block;
+  margin-top: 4px;
+
+  color: #8e95a0;
+  font-size: 12px;
+}
+
+.nova-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+
+  padding: 10px 0;
+}
+
+.nova-colors button {
+  width: 43px;
+  height: 43px;
+
+  border: 3px solid transparent;
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+
+.nova-colors button:hover {
+  border-color: #fff;
+  transform: scale(1.08);
+}
+
+.nova-switch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nova-switch-list label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 15px;
+
+  background: #181b21;
+
+  border: 1px solid #30343d;
+
+  border-radius: 13px;
+
+  cursor: pointer;
+}
+
+.nova-switch-list strong {
+  display: block;
+  font-size: 14px;
+}
+
+.nova-switch-list small {
+  display: block;
+  margin-top: 4px;
+
+  color: #858c97;
+  font-size: 11px;
+}
+
+.nova-switch-list input {
+  width: 20px;
+  height: 20px;
+}
+
+.nova-input {
+  width: 100%;
+
+  padding: 15px;
+
+  background: #101217;
+
+  color: #fff;
+
+  border: 1px solid #343943;
+
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 15px;
+}
+
+.nova-input:focus {
+  border-color: #fff;
+}
+
+.nova-summary {
+  padding: 15px;
+
+  background: #181b21;
+
+  border: 1px solid #30343d;
+
+  border-radius: 13px;
+
+  color: #b5bbc5;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+.nova-summary strong {
+  color: #fff;
+}
+/* =========================================
+   NEXA — NOTIFICATION CENTER
+========================================= */
+
+:root {
+  --nexa-accent: #6d9cff;
+}
+
+
+/* PAINEL */
+
+.nexa-notification-panel {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999999;
+
+  display: none;
+
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 18px;
+
+  box-sizing: border-box;
+
+  overflow-y: auto;
+}
+
+
+/* FUNDO */
+
+.nexa-panel-backdrop {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, .48);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+
+/* JANELA */
+
+.nexa-panel {
+  position: relative;
+
+  width: min(620px, 100%);
+
+  margin-top: 8px;
+
+  padding: 18px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255,255,255,.14);
+
+  border-radius: 30px;
+
+  background: rgba(20, 23, 30, .72);
+
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+
+  box-shadow: 0 30px 100px rgba(0,0,0,.45);
+
+  color: #fff;
+
+  animation: nexaPanelIn .2s ease;
+}
+
+
+/* ANIMAÇÃO */
+
+@keyframes nexaPanelIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* CABEÇALHO */
+
+.nexa-panel-header {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+
+.nexa-panel-time {
+  font-size: 38px;
+  line-height: 1;
+
+  font-weight: 500;
+}
+
+
+.nexa-panel-date {
+  margin-top: 7px;
+
+  color: rgba(255,255,255,.62);
+
+  font-size: 13px;
+}
+
+
+.nexa-panel-close {
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid rgba(255,255,255,.12);
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.09);
+
+  color: #fff;
+
+  font-size: 25px;
+
+  cursor: pointer;
+}
+
+
+/* CONTROLES */
+
+.nexa-controls {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+
+.nexa-control {
+  min-height: 88px;
+
+  padding: 12px;
+
+  border: 1px solid rgba(255,255,255,.10);
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,.075);
+
+  color: #fff;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  justify-content: space-between;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition: .15s ease;
+}
+
+
+.nexa-control:active {
+  transform: scale(.96);
+}
+
+
+.nexa-control.active {
+  background: var(--nexa-accent);
+
+  border-color: var(--nexa-accent);
+}
+
+
+/* ÍCONES */
+
+.nexa-control-icon {
+  width: 34px;
+  height: 34px;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.12);
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+
+.nexa-control.active .nexa-control-icon {
+  background: rgba(255,255,255,.20);
+}
+
+
+/* WIFI */
+
+.nexa-icon-wifi::before {
+  content: "";
+
+  width: 18px;
+  height: 18px;
+
+  border: 2px solid currentColor;
+
+  border-left-color: transparent;
+  border-bottom-color: transparent;
+
+  border-radius: 50%;
+
+  transform: rotate(-45deg);
+
+  position: absolute;
+}
+
+
+.nexa-icon-wifi::after {
+  content: "";
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  position: absolute;
+
+  bottom: 7px;
+}
+
+
+/* BLUETOOTH */
+
+.nexa-icon-bt {
+  font-size: 12px;
+}
+
+
+/* DADOS */
+
+.nexa-icon-data {
+  font-size: 9px;
+}
+
+
+/* LANTERNA */
+
+.nexa-icon-flash::before {
+  content: "";
+
+  width: 10px;
+  height: 17px;
+
+  background: currentColor;
+
+  clip-path: polygon(
+    45% 0,
+    100% 0,
+    62% 42%,
+    92% 42%,
+    20% 100%,
+    38% 55%,
+    8% 55%
+  );
+}
+
+
+/* BRILHO */
+
+.nexa-brightness-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  min-height: 64px;
+
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255,255,255,.10);
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,.075);
+
+  margin-bottom: 12px;
+}
+
+
+.nexa-brightness-icon {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+.nexa-sun {
+  width: 12px;
+  height: 12px;
+
+  border: 2px solid currentColor;
+
+  border-radius: 50%;
+
+  position: relative;
+}
+
+
+.nexa-sun::before {
+  content: "";
+
+  position: absolute;
+
+  inset: -6px;
+
+  background:
+    linear-gradient(currentColor,currentColor) center top / 2px 5px no-repeat,
+    linear-gradient(currentColor,currentColor) center bottom / 2px 5px no-repeat,
+    linear-gradient(currentColor,currentColor) left center / 5px 2px no-repeat,
+    linear-gradient(currentColor,currentColor) right center / 5px 2px no-repeat;
+}
+
+
+/* PLAYER */
+
+.nexa-media-card {
+  display: flex;
+
+  gap: 14px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(255,255,255,.10);
+
+  border-radius: 22px;
+
+  background: rgba(255,255,255,.075);
+
+  margin-bottom: 16px;
+}
+
+
+.nexa-media-cover {
+  width: 70px;
+  height: 70px;
+
+  flex-shrink: 0;
+
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--nexa-accent),
+      rgba(255,255,255,.25)
+    );
+}
+
+
+.nexa-media-info {
+  flex: 1;
+}
+
+
+.nexa-media-title {
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+.nexa-media-artist {
+  margin-top: 4px;
+
+  color: rgba(255,255,255,.55);
+
+  font-size: 11px;
+}
+
+
+.nexa-media-controls {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 9px;
+}
+
+
+.nexa-media-button,
+.nexa-play-button {
+  width: 32px;
+  height: 32px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.08);
+
+  color: #fff;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+.nexa-play-button {
+  background: var(--nexa-accent);
+}
+
+
+/* PLAY */
+
+.nexa-play-icon {
+  width: 0;
+  height: 0;
+
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid #fff;
+
+  margin-left: 2px;
+}
+
+
+/* ANTERIOR */
+
+.nexa-prev-icon,
+.nexa-next-icon {
+  width: 13px;
+  height: 13px;
+
+  position: relative;
+}
+
+
+.nexa-prev-icon::before,
+.nexa-next-icon::before {
+  content: "";
+
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+
+  top: 2px;
+}
+
+
+.nexa-prev-icon::before {
+  transform: rotate(45deg);
+  left: 4px;
+}
+
+
+.nexa-next-icon::before {
+  transform: rotate(225deg);
+  left: 0;
+}
+
+
+/* TÍTULO */
+
+.nexa-notifications-title {
+  margin: 4px 3px 9px;
+
+  color: rgba(255,255,255,.62);
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+/* NOTIFICAÇÃO */
+
+.nexa-notification {
+  display: flex;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  margin-bottom: 9px;
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  border-radius: 19px;
+
+  background: rgba(255,255,255,.075);
+}
+
+
+.nexa-notification-icon {
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 13px;
+
+  background: var(--nexa-accent);
+
+  color: #fff;
+
+  font-weight: 700;
+}
+
+
+/* ÍCONE DO SISTEMA */
+
+.nexa-system-icon span {
+  width: 13px;
+  height: 13px;
+
+  border: 2px solid #fff;
+
+  border-radius: 50%;
+
+  position: relative;
+}
+
+
+.nexa-system-icon span::after {
+  content: "";
+
+  position: absolute;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  top: 2px;
+  left: 2px;
+}
+
+
+/* TEXTO */
+
+.nexa-notification-content {
+  min-width: 0;
+}
+
+
+.nexa-notification-app {
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+
+.nexa-notification-text {
+  margin-top: 4px;
+
+  color: rgba(255,255,255,.78);
+
+  font-size: 12px;
+}
+
+
+.nexa-notification-time {
+  margin-top: 4px;
+
+  color: rgba(255,255,255,.42);
+
+  font-size: 10px;
+}
+
+
+/* LIMPAR */
+
+.nexa-clear-button {
+  width: 100%;
+
+  min-height: 44px;
+
+  margin-top: 5px;
+
+  border: 1px solid rgba(255,255,255,.10);
+
+  border-radius: 15px;
+
+  background: rgba(255,255,255,.06);
+
+  color: rgba(255,255,255,.75);
+
+  font-size: 12px;
+
+  cursor: pointer;
+}
+
+
+/* CELULAR */
+
+@media (max-width: 520px) {
+
+  .nexa-notification-panel {
+    padding: 10px;
+  }
+
+  .nexa-panel {
+    border-radius: 25px;
+
+    padding: 14px;
+  }
+
+  .nexa-panel-time {
+    font-size: 32px;
+  }
+
+  .nexa-controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+/* =========================================
+   NEXA — GESTO LATERAL
+========================================= */
+
+
+#nexaGestureArea.nexa-dragging #nexaGestureIndicator {
+  height: 70px;
+  opacity: 1;
+}
+/* =========================================
+   NEXA — NOVO PAINEL MODERNO
+========================================= */
+
+#nexaNotificationPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+
+  display: none;
+
+  padding: 14px;
+
+  box-sizing: border-box;
+
+  background: rgba(0, 0, 0, .46);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  overflow-y: auto;
+}
+
+#nexaNotificationPanel.show {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.nexa-modern-panel {
+  width: min(620px, 100%);
+
+  margin-top: 8px;
+
+  padding: 18px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255,255,255,.13);
+
+  border-radius: 32px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(20,24,32,.94),
+      rgba(10,13,18,.88)
+    );
+
+  box-shadow:
+    0 30px 100px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.06);
+
+  color: white;
+
+  animation: nexaModernPanelIn .22s ease;
+}
+
+@keyframes nexaModernPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* CABEÇALHO */
+
+.nexa-modern-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+}
+
+.nexa-modern-time {
+  font-size: 38px;
+
+  font-weight: 500;
+
+  letter-spacing: -1px;
+}
+
+.nexa-modern-date {
+  margin-top: 5px;
+
+  color: rgba(255,255,255,.48);
+
+  font-size: 12px;
+}
+
+.nexa-modern-close {
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(255,255,255,.10);
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.07);
+
+  color: white;
+
+  font-size: 23px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+
+/* CONTROLES */
+
+.nexa-modern-controls {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+.nexa-modern-control {
+  min-height: 92px;
+
+  padding: 12px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  border-radius: 22px;
+
+  background: rgba(255,255,255,.055);
+
+  color: white;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  cursor: pointer;
+
+  transition: transform .12s ease,
+              background .15s ease;
+}
+
+.nexa-modern-control:active {
+  transform: scale(.95);
+}
+
+.nexa-modern-control.active {
+  background: var(--nexa-accent, #6d9cff);
+
+  border-color: transparent;
+}
+
+.nexa-modern-control-icon {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.10);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 10px;
+
+  font-weight: 700;
+}
+
+.nexa-modern-control.active
+.nexa-modern-control-icon {
+  background: rgba(255,255,255,.18);
+}
+
+.nexa-modern-control-name {
+  font-size: 11px;
+
+  color: rgba(255,255,255,.78);
+}
+
+
+/* BRILHO */
+
+.nexa-modern-brightness {
+  display: flex;
+
+  align-items: center;
+
+  gap: 13px;
+
+  height: 62px;
+
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  border-radius: 21px;
+
+  background: rgba(255,255,255,.055);
+
+  margin-bottom: 12px;
+}
+
+.nexa-brightness-symbol {
+  width: 27px;
+  height: 27px;
+
+  border: 2px solid white;
+
+  border-radius: 50%;
+
+  opacity: .85;
+
+  flex-shrink: 0;
+}
+
+.nexa-modern-brightness input {
+  flex: 1;
+
+  accent-color: var(--nexa-accent, #6d9cff);
+}
+
+
+/* PLAYER */
+
+.nexa-modern-player {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  border-radius: 23px;
+
+  background: rgba(255,255,255,.055);
+
+  margin-bottom: 17px;
+}
+
+.nexa-player-cover {
+  width: 66px;
+  height: 66px;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--nexa-accent, #6d9cff),
+      rgba(255,255,255,.12)
+    );
+
+  flex-shrink: 0;
+}
+
+.nexa-player-info {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.nexa-player-title {
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.nexa-player-subtitle {
+  margin-top: 4px;
+
+  color: rgba(255,255,255,.43);
+
+  font-size: 11px;
+}
+
+.nexa-player-buttons {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  margin-top: 10px;
+}
+
+.nexa-player-buttons button {
+  width: 31px;
+  height: 31px;
+
+  border: 0;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.08);
+
+  color: white;
+
+  font-size: 11px;
+}
+
+.nexa-player-buttons .main {
+  width: 35px;
+  height: 35px;
+
+  background: var(--nexa-accent, #6d9cff);
+}
+
+
+/* TÍTULO */
+
+.nexa-modern-section-title {
+  margin: 3px 4px 9px;
+
+  color: rgba(255,255,255,.48);
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  letter-spacing: .3px;
+}
+
+
+/* NOTIFICAÇÃO */
+
+.nexa-modern-notification {
+  display: flex;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  margin-bottom: 9px;
+
+  border: 1px solid rgba(255,255,255,.07);
+
+  border-radius: 20px;
+
+  background: rgba(255,255,255,.055);
+}
+
+.nexa-modern-notification-icon {
+  width: 39px;
+  height: 39px;
+
+  border-radius: 13px;
+
+  background: var(--nexa-accent, #6d9cff);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  flex-shrink: 0;
+}
+
+.nexa-modern-notification-content {
+  min-width: 0;
+}
+
+.nexa-modern-notification-app {
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.nexa-modern-notification-text {
+  margin-top: 4px;
+
+  color: rgba(255,255,255,.70);
+
+  font-size: 12px;
+}
+
+.nexa-modern-notification-time {
+  margin-top: 4px;
+
+  color: rgba(255,255,255,.36);
+
+  font-size: 10px;
+}
+
+
+/* LIMPAR */
+
+.nexa-modern-clear {
+  width: 100%;
+
+  height: 44px;
+
+  margin-top: 5px;
+
+  border: 1px solid rgba(255,255,255,.09);
+
+  border-radius: 16px;
+
+  background: rgba(255,255,255,.045);
+
+  color: rgba(255,255,255,.65);
+
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* =========================================
+   NEXA — GESTO LATERAL
+========================================= */
+
+#nexaGestureArea {
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  width: 35px;
+  height: 100%;
+
+  z-index: 10000000;
+
+  background: transparent;
+
+  touch-action: pan-y;
+}
+
+#nexaGestureIndicator {
+  position: absolute;
+
+  left: 4px;
+  top: 50%;
+
+  width: 3px;
+  height: 48px;
+
+  transform: translateY(-50%);
+
+  border-radius: 10px;
+
+  background: rgba(255,255,255,.18);
+
+  opacity: .7;
+
+  transition:
+    height .15s ease,
+    opacity .15s ease;
+}
+
+#nexaGestureArea.dragging
+#nexaGestureIndicator {
+  height: 72px;
+  opacity: 1;
+} 
+</style>
+
+</head>
+
+
+<body>
+<!-- NEXA — GESTO LATERAL -->
+
+<div id="nexaGestureArea">
+  <div id="nexaGestureIndicator"></div>
+</div>
+
+<div
+  id="wallpaperLayer"
+  class="wallpaper-layer">
+</div>
+
+
+<div class="nova-search">
+
+  <div class="search-icon">
+    ⌕
+  </div>
+
+  <input
+    id="novaSearch"
+    type="text"
+    placeholder="Pesquisar no NEXA..."
+    autocomplete="off">
+
+  <button onclick="novaSearch()">
+    →
+  </button>
+
+</div>
+
+
+<div
+  id="searchResults"
+  class="search-results">
+</div>
+
+
+<header class="topbar">
+
+  <div class="brand">
+
+    <div class="logo">
+      N
+    </div>
+
+    <div>
+
+      <div class="brand-name">
+        NOVA
+      </div>
+
+      <div class="brand-sub">
+        personal launcher
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="time-box">
+
+    <div id="clock">
+      00:00
+    </div>
+
+    <div id="date">
+      Carregando...
+    </div>
+
+  </div>
+  <div id="topBatteryBar" class="top-battery-bar">
+
+  <div class="top-battery-track">
+    <div id="topBatteryFill"
+         class="top-battery-fill">
+    </div>
+  </div>
+
+  <span id="topBatteryPercent">--%</span>
+
+</div>
+<div id="novaBatteryWidget" class="nova-battery-widget">
+
+  <div class="battery-top">
+
+    <div class="battery-icon">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <rect x="2.5" y="6" width="18" height="12" rx="2"></rect>
+        <path d="M21 10v4"></path>
+
+      </svg>
+
+    </div>
+
+    <div class="battery-info">
+
+      <div class="battery-title">
+        Bateria
+      </div>
+
+      <div id="batteryStatus"
+           class="battery-status">
+        Verificando...
+      </div>
+
+    </div>
+
+    <div id="batteryPercent"
+         class="battery-percent">
+      --%
+    </div>
+
+  </div>
+
+  <div class="battery-bar">
+
+    <div id="batteryFill"
+         class="battery-fill">
+    </div>
+
+  </div>
+
+</div>
+</header>
+
+
+<nav class="building">
+
+
+<button
+  class="floor"
+  onclick="openWindow('calculator')"
+  title="Calculadora">
+
+  <div class="floor-icon">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8">
+
+      <rect x="5" y="3"
+            width="14"
+            height="18"
+            rx="2"></rect>
+
+      <line x1="8"
+            y1="7"
+            x2="16"
+            y2="7"></line>
+
+      <circle cx="8.5" cy="11" r="1"></circle>
+      <circle cx="12" cy="11" r="1"></circle>
+      <circle cx="15.5" cy="11" r="1"></circle>
+
+      <circle cx="8.5" cy="15" r="1"></circle>
+      <circle cx="12" cy="15" r="1"></circle>
+      <circle cx="15.5" cy="15" r="1"></circle>
+
+    </svg>
+
+  </div>
+
+</button>
+
+
+<button
+  class="floor"
+  onclick="openWindow('settings')"
+  title="Configurações">
+
+  <div class="floor-icon">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8">
+
+      <circle cx="12" cy="12" r="3"></circle>
+
+      <path d="
+      M19.4 15
+      a1.7 1.7 0 0 0 .3 1.9
+      l.1.1
+      -1.8 1.8
+      -.1-.1
+      a1.7 1.7 0 0 0-1.9-.3
+      1.7 1.7 0 0 0-1 1.5V20
+      h-2.5
+      v-.1
+      a1.7 1.7 0 0 0-1-1.5
+      1.7 1.7 0 0 0-1.9.3
+      l-.1.1
+      -1.8-1.8
+      .1-.1
+      a1.7 1.7 0 0 0 .3-1.9
+      1.7 1.7 0 0 0-1.5-1H6
+      v-2.5
+      h.1
+      a1.7 1.7 0 0 0 1.5-1
+      1.7 1.7 0 0 0-.3-1.9
+      l-.1-.1
+      1.8-1.8
+      .1.1
+      a1.7 1.7 0 0 0 1.9.3
+      1.7 1.7 0 0 0 1-1.5V4
+      h2.5
+      v.1
+      a1.7 1.7 0 0 0 1 1.5
+      1.7 1.7 0 0 0 1.9-.3
+      l.1-.1
+      1.8 1.8
+      -.1.1
+      a1.7 1.7 0 0 0-.3 1.9
+      1.7 1.7 0 0 0-.3 1.9
+      1.7 1.7 0 0 0 1.5 1
+      H20v2.5h-.1
+      a1.7 1.7 0 0 0-1.5 1z">
+      </path>
+
+    </svg>
+
+  </div>
+
+</button>
+
+
+<button
+  class="floor"
+  onclick="location.href='apps/didi-world.html'"
+  title="DIDI World">
+
+  <div class="floor-icon">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8">
+
+      <circle cx="12" cy="12" r="9"></circle>
+
+      <path d="M3 12h18"></path>
+
+      <path d="
+      M12 3
+      c2.4 2.5 3.6 5.5 3.6 9
+      s-1.2 6.5-3.6 9"></path>
+
+      <path d="
+      M12 3
+      c-2.4 2.5-3.6 5.5-3.6 9
+      s1.2 6.5 3.6 9"></path>
+
+    </svg>
+
+  </div>
+
+</button>
+
+
+<button
+  class="floor"
+  onclick="location.href='apps/nova-browser.html'"
+  title="NOVA Browser">
+
+  <div class="floor-icon">
+    🌐
+  </div>
+
+</button>
+
+
+<button
+  class="floor"
+  onclick="openWindow('filesWindow')"
+  title="Arquivos">
+
+  <div class="floor-icon">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+      <path d="
+      M3 7
+      a2 2 0 0 1 2-2
+      h5
+      l2 2
+      h7
+      a2 2 0 0 1 2 2
+      v8
+      a2 2 0 0 1-2 2
+      H5
+      a2 2 0 0 1-2-2
+      V7z">
+      </path>
+
+    </svg>
+
+  </div>
+
+</button>
+
+
+<!-- CÂMERA -->
+
+<button
+  class="floor"
+  onclick="openCamera()"
+  title="NOVA Camera">
+
+  <div class="floor-icon">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+      <path d="
+      M4 7
+      h4
+      l1.5-2h5L16 7h4
+      a2 2 0 0 1 2 2v9
+      a2 2 0 0 1-2 2H4
+      a2 2 0 0 1-2-2V9
+      a2 2 0 0 1 2-2z">
+      </path>
+
+      <circle cx="12" cy="13" r="4"></circle>
+
+    </svg>
+
+  </div>
+
+</button>
+
+
+<!-- GALERIA -->
+
+<button
+  class="floor"
+  onclick="openGallery()"
+  title="NOVA Gallery">
+
+  <div class="floor-icon">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+      <rect x="3" y="4"
+            width="18"
+            height="16"
+            rx="2"></rect>
+
+      <circle cx="8" cy="9" r="1.4"></circle>
+
+      <path d="
+      M3 17
+      l5-5
+      4 4
+      3-3
+      6 5">
+      </path>
+
+    </svg>
+
+  </div>
+
+</button>
+<!-- NOVA PAINT -->
+
+<button
+  class="floor"
+  onclick="openWindow('paintWindow')"
+  title="NOVA Paint">
+
+  <div class="floor-icon">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+
+      <path d="M4 17l10-10 4 4-10 10H4v-4z"></path>
+
+      <path d="M14 7l2-2a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3l-2 2"></path>
+
+      <path d="M4 21h16"></path>
+
+    </svg>
+
+  </div>
+
+</button>
+<button
+  class="floor"
+  onclick="location.href='apps/nova-player.html'"
+  title="NOVA Player">
+
+  <div class="floor-icon">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+
+      <path d="M9 18V5l10-2v13"></path>
+
+      <circle cx="6" cy="18" r="3"></circle>
+
+      <circle cx="16" cy="16" r="3"></circle>
+
+    </svg>
+
+  </div>
+
+</button>
+<button
+  class="floor"
+  onclick="location.href='apps/nova-notes.html'"
+  title="NOVA Notes">
+
+  <div class="floor-icon">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+
+      <rect x="5" y="3" width="14" height="18" rx="2"></rect>
+      <path d="M8 8h8"></path>
+      <path d="M8 12h8"></path>
+      <path d="M8 16h5"></path>
+
+    </svg>
+
+  </div>
+
+</button>
+<button
+  class="floor"
+  onclick="location.href='apps/nova-calendar.html'"
+  title="NOVA Calendar">
+
+  <div class="floor-icon">
+
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+
+      <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+
+      <path d="M16 2v4"></path>
+      <path d="M8 2v4"></path>
+
+      <path d="M3 9h18"></path>
+
+      <path d="M8 13h.01"></path>
+      <path d="M12 13h.01"></path>
+      <path d="M16 13h.01"></path>
+
+      <path d="M8 17h.01"></path>
+      <path d="M12 17h.01"></path>
+      <path d="M16 17h.01"></path>
+
+    </svg>
+
+  </div>
+
+
+</nav>
+
+<!-- NOVA PAINT -->
+
+<section id="paintWindow" class="window paint-window">
+
+  <div class="window-header">
+
+    <div class="window-title">
+
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <path d="M4 17l10-10 4 4-10 10H4v-4z"></path>
+        <path d="M14 7l2-2a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3l-2 2"></path>
+        <path d="M4 21h16"></path>
+
+      </svg>
+
+      NOVA Paint
+
+    </div>
+
+    <button
+      class="close"
+      onclick="closeWindow('paintWindow')">
+      ×
+    </button>
+
+  </div>
+<div class="window-controls">
+
+  <button
+    class="window-control"
+    onclick="minimizeWindow('paintWindow')"
+    title="Minimizar">
+    −
+  </button>
+
+  <button
+    class="window-control"
+    onclick="maximizeWindow('paintWindow')"
+    title="Maximizar">
+    □
+  </button>
+
+  <button
+    class="window-control close"
+    onclick="closeWindow('paintWindow')"
+    title="Fechar">
+    ×
+  </button>
+
+</div>
+
+
+  <div class="window-body">
+
+    <div class="paint-tools">
+
+      <!-- LÁPIS -->
+
+      <button
+        id="paintPencilBtn"
+        class="active"
+        onclick="paintTool('pencil')"
+        title="Lápis">
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M4 17l10-10 4 4-10 10H4v-4z"></path>
+
+          <path d="M14 7l2-2a2 2 0 0 1 3 0l1 1"></path>
+
+          <path d="M4 21h4"></path>
+
+        </svg>
+
+      </button>
+
+
+      <!-- BORRACHA -->
+
+      <button
+        id="paintEraserBtn"
+        onclick="paintTool('eraser')"
+        title="Borracha">
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M5 17l8-10 6 6-8 8H7l-2-4z"></path>
+
+          <path d="M13 19h6"></path>
+
+        </svg>
+
+      </button>
+
+
+      <!-- COR -->
+
+      <input
+        id="paintColor"
+        class="paint-color"
+        type="color"
+        value="#3578ff"
+        title="Cor">
+
+
+      <span>Tamanho</span>
+
+
+      <input
+        id="paintSize"
+        class="paint-size"
+        type="range"
+        min="1"
+        max="50"
+        value="5">
+
+
+      <!-- LIMPAR -->
+
+      <button
+        onclick="clearPaint()"
+        title="Limpar">
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M4 7h16"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M6 7l1 13h10l1-13"></path>
+          <path d="M9 7V4h6v3"></path>
+
+        </svg>
+
+      </button>
+
+
+      <!-- SALVAR -->
+
+      <button
+        onclick="savePaint()"
+        title="Salvar">
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M5 3h12l3 3v15H5z"></path>
+          <path d="M8 3v6h8V3"></path>
+          <path d="M8 21v-7h8v7"></path>
+
+        </svg>
+
+      </button>
+
+    </div>
+
+
+    <canvas
+      id="simplePaint"
+      width="800"
+      height="500">
+    </canvas>
+
+  </div>
+
+</section>
+
+
+<main class="main">
+
+<section class="content">
+
+<!-- NOVA WIDGETS -->
+
+<div id="novaWidgets" class="nova-widgets">
+
+  <div class="clock-widget">
+
+    <div id="novaClock" class="clock-widget-time">
+      00:00
+    </div>
+
+    <div id="novaDate" class="clock-widget-date">
+      Carregando data...
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="welcome">
+<!-- =========================
+     NOVA WIDGETS
+========================= -->
+
+
+<div class="welcome">
+
+  <div class="welcome-badge">
+    sistema online
+  </div>
+
+  <h1>
+    Bem-vindo ao <span>NEXA</span>
+  </h1>
+
+  <p>
+    Um espaço pessoal para organizar seus aplicativos
+    de uma maneira simples, rápida e diferente.
+  </p>
+
+  <div class="status">
+
+    <span class="status-dot"></span>
+
+    <span>
+      NEXA está funcionando normalmente
+    </span>
+
+  </div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<section
+  id="calculator"
+  class="window">
+
+<div class="window-header">
+
+<div class="window-title">
+
+<span style="color:var(--accent)">
+∑
+</span>
+
+Calculadora
+
+</div>
+
+<button
+  class="close"
+  onclick="closeWindow('calculator')">
+×
+</button>
+
+</div>
+
+
+<div class="window-body">
+
+<div
+  id="display"
+  class="calc-display">
+0
+</div>
+
+
+<div class="calc-grid">
+
+<button class="calc-btn" onclick="clearCalc()">AC</button>
+
+<button class="calc-btn operator" onclick="addCalc('(')">(</button>
+
+<button class="calc-btn operator" onclick="addCalc(')')">)</button>
+
+<button class="calc-btn operator" onclick="addCalc('/')">÷</button>
+
+<button class="calc-btn" onclick="addCalc('7')">7</button>
+<button class="calc-btn" onclick="addCalc('8')">8</button>
+<button class="calc-btn" onclick="addCalc('9')">9</button>
+<button class="calc-btn operator" onclick="addCalc('*')">×</button>
+
+<button class="calc-btn" onclick="addCalc('4')">4</button>
+<button class="calc-btn" onclick="addCalc('5')">5</button>
+<button class="calc-btn" onclick="addCalc('6')">6</button>
+<button class="calc-btn operator" onclick="addCalc('-')">−</button>
+
+<button class="calc-btn" onclick="addCalc('1')">1</button>
+<button class="calc-btn" onclick="addCalc('2')">2</button>
+<button class="calc-btn" onclick="addCalc('3')">3</button>
+<button class="calc-btn operator" onclick="addCalc('+')">+</button>
+
+<button class="calc-btn" onclick="addCalc('0')">0</button>
+<button class="calc-btn" onclick="addCalc('.')">.</button>
+<button class="calc-btn" onclick="backspaceCalc()">←</button>
+<button class="calc-btn equal" onclick="calculate()">=</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section
+  id="settings"
+  class="window">
+
+<div class="window-header">
+
+<div class="window-title">
+
+<span style="color:var(--accent)">
+⚙
+</span>
+
+Configurações
+
+</div>
+
+<button
+  class="close"
+  onclick="closeWindow('settings')">
+
+×
+
+</button>
+
+</div>
+
+
+<div class="window-body">
+<!-- WIDGETS -->
+
+<div class="widgets-settings">
+
+  <div class="widgets-settings-title">
+    Widgets
+  </div>
+
+  <div class="widgets-settings-description">
+    Controle se os widgets aparecem na tela inicial do NOVA.
+  </div>
+
+  <div class="widget-toggle-row">
+
+    <span class="widget-toggle-text">
+      Mostrar widgets
+    </span>
+
+    <button
+      id="widgetsMasterToggle"
+      class="widget-switch"
+      onclick="toggleWidgets()">
+    </button>
+
+  </div>
+
+</div>
+<div class="font-settings">
+
+  <div class="font-settings-title">
+    Fonte
+  </div>
+
+  <div class="font-options">
+
+    <button
+      class="font-option"
+      onclick="setNovaFont('default')">
+      Padrão
+    </button>
+
+    <button
+      class="font-option"
+      onclick="setNovaFont('modern')">
+      Moderna
+    </button>
+
+    <button
+      class="font-option"
+      onclick="setNovaFont('rounded')">
+      Arredondada
+    </button>
+
+    <button
+      class="font-option"
+      onclick="setNovaFont('serif')">
+      Serifada
+    </button>
+
+    <button
+      class="font-option"
+      onclick="setNovaFont('mono')">
+      Monoespaçada
+    </button>
+
+  </div>
+
+</div>
+<div id="scaleOptions" class="scale-options">
+
+  <button
+    class="scale-option"
+    data-scale="80"
+    onclick="setNovaScale(80)">
+    80%
+  </button>
+
+  <button
+    class="scale-option"
+    data-scale="90"
+    onclick="setNovaScale(90)">
+    90%
+  </button>
+
+  <button
+    class="scale-option"
+    data-scale="100"
+    onclick="setNovaScale(100)">
+    100%
+  </button>
+
+  <button
+    class="scale-option"
+    data-scale="110"
+    onclick="setNovaScale(110)">
+    110%
+  </button>
+
+  <button
+    class="scale-option"
+    data-scale="120"
+    onclick="setNovaScale(120)">
+    120%
+  </button>
+
+  <button
+    class="scale-option"
+    data-scale="130"
+    onclick="setNovaScale(130)">
+    130%
+  </button>
+
+  <button
+    class="scale-option"
+    data-scale="140"
+    onclick="setNovaScale(140)">
+    140%
+  </button>
+
+</div>
+
+<div class="setting">
+
+<div class="setting-info">
+
+<span>
+Interface escura
+</span>
+
+<small>
+Tema principal do NOVA
+</small>
+
+</div>
+
+<div
+  id="darkModeSwitch"
+  class="switch"
+  onclick="toggleDarkMode()">
+</div>
+
+</div>
+
+
+<div class="setting">
+
+<div class="setting-info">
+
+<span>
+Papel de parede
+</span>
+
+<small>
+Personalize o fundo do NOVA
+</small>
+
+</div>
+
+<button
+  class="wallpaper-btn primary"
+  onclick="openWallpaper()">
+
+Personalizar
+
+</button>
+
+</div>
+
+
+<div class="setting">
+
+<div class="setting-info">
+
+<span>
+Efeitos visuais
+</span>
+
+<small>
+Brilho e animações
+</small>
+
+</div>
+
+<div
+  class="switch active"
+  onclick="toggleSwitch(this)">
+</div>
+
+</div>
+
+
+<div class="setting">
+
+<div class="setting-info">
+
+<span>
+Armazenamento
+</span>
+
+<small>
+Arquivos salvos no NOVA
+</small>
+
+</div>
+
+<button
+  class="wallpaper-btn primary"
+  onclick="openWindow('filesWindow')">
+
+Abrir
+
+</button>
+
+</div>
+
+
+<div class="setting">
+
+<div class="setting-info">
+
+<span>
+Versão
+</span>
+
+<small>
+NEXA Launcher v0.1.0
+</small>
+
+</div>
+
+<span
+  style="color:var(--accent);
+         font-size:11px">
+
+v0.1.0
+
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section
+  id="wallpaperWindow"
+  class="window">
+
+<div class="window-header">
+
+<div class="window-title">
+
+<span style="color:var(--accent)">
+▣
+</span>
+
+Papel de parede
+
+</div>
+
+<button
+  class="close"
+  onclick="closeWindow('wallpaperWindow')">
+
+×
+
+</button>
+
+</div>
+
+
+<div class="window-body">
+
+<div class="setting">
+
+<div class="setting-info">
+
+<span>
+Imagem
+</span>
+
+<small>
+Escolha uma foto do celular
+</small>
+
+</div>
+
+</div>
+
+
+<div class="wallpaper-actions">
+
+<button
+  class="wallpaper-btn primary"
+  onclick="chooseWallpaper()">
+
+🖼️ Escolher imagem
+
+</button>
+
+
+<div class="wallpaper-color-row">
+
+<span>
+Cor sólida
+</span>
+
+<input
+  id="wallpaperColor"
+  type="color"
+  value="#f4f6f8"
+  onchange="setWallpaperColor(this.value)">
+
+</div>
+
+
+<button
+  class="wallpaper-btn"
+  onclick="resetWallpaper()">
+
+Restaurar fundo original
+
+</button>
+
+
+<div
+  id="wallpaperStatus"
+  class="wallpaper-status">
+
+Fundo original do NOVA
+
+</div>
+
+
+<div
+  id="wallpaperModeStatus"
+  class="wallpaper-status">
+
+Detecção automática de contraste ativada
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section
+  id="filesWindow"
+  class="window">
+
+<div class="window-header">
+
+<div class="window-title">
+
+<span style="color:var(--accent)">
+▣
+</span>
+
+Arquivos
+
+</div>
+
+<button
+  class="close"
+  onclick="closeWindow('filesWindow')">
+
+×
+
+</button>
+
+</div>
+
+
+<div class="window-body">
+
+<div class="storage-card">
+
+<div class="storage-top">
+
+<div>
+
+<div class="storage-title">
+Armazenamento do NOVA
+</div>
+
+<div
+  id="storageText"
+  class="storage-text">
+
+0 arquivos
+
+</div>
+
+</div>
+
+
+<div
+  id="storageSize"
+  class="storage-size">
+
+0 KB
+
+</div>
+
+</div>
+
+
+<div class="storage-bar">
+
+<div
+  id="storageProgress"
+  class="storage-progress">
+</div>
+
+</div>
+
+</div>
+
+
+<div class="file-actions">
+
+<button
+  class="wallpaper-btn primary"
+  onclick="selectNOVAFile()">
+
+＋ Adicionar arquivo
+
+</button>
+
+
+<button
+  class="wallpaper-btn"
+  onclick="clearNOVAFiles()">
+
+Limpar
+
+</button>
+
+</div>
+
+
+<div
+  id="fileList"
+  class="file-list">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     NOVA CAMERA
+========================= -->
+
+<section
+  id="cameraWindow"
+  class="window">
+
+<div class="window-header">
+
+<div class="window-title">
+
+<span style="color:var(--accent)">
+📷
+</span>
+
+NOVA Camera
+
+</div>
+
+<button
+  class="close"
+  onclick="closeCamera()">
+
+×
+
+</button>
+
+</div>
+
+
+<div class="window-body">
+
+<div class="camera-box">
+
+<video
+  id="cameraVideo"
+  autoplay
+  playsinline>
+</video>
+
+
+<div
+  id="cameraPlaceholder"
+  class="camera-placeholder">
+
+Toque em "Iniciar câmera"
+para começar.
+
+</div>
+
+</div>
+
+
+<div
+  id="cameraStatus"
+  class="camera-status">
+
+Câmera desligada.
+
+</div>
+
+
+<div class="camera-actions">
+
+<button
+  class="wallpaper-btn primary"
+  onclick="startCamera()">
+
+Iniciar câmera
+
+</button>
+
+
+<button
+  class="wallpaper-btn"
+  onclick="switchCamera()">
+
+Trocar câmera
+
+</button>
+
+
+<button
+  id="captureButton"
+  class="camera-capture"
+  onclick="capturePhoto()"
+  disabled>
+
+● Tirar foto
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     GALERIA
+========================= -->
+
+<section
+  id="galleryWindow"
+  class="window">
+
+<div class="window-header">
+
+<div class="window-title">
+
+<span style="color:var(--accent)">
+▧
+</span>
+
+NOVA Gallery
+
+</div>
+
+<button
+  class="close"
+  onclick="closeWindow('galleryWindow')">
+
+×
+
+</button>
+
+</div>
+
+
+<div class="window-body">
+
+<div class="gallery-actions">
+
+<button
+  class="wallpaper-btn primary"
+  onclick="selectGalleryImages()">
+
+＋ Importar imagens
+
+</button>
+
+
+<button
+  class="wallpaper-btn"
+  onclick="clearGallery()">
+
+Limpar galeria
+
+</button>
+
+</div>
+
+
+<div
+  id="galleryGrid"
+  class="gallery-grid">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INPUTS -->
+
+<input
+  id="wallpaperInput"
+  type="file"
+  accept="image/*"
+  style="display:none">
+
+
+<input
+  id="novaFileInput"
+  type="file"
+  multiple
+  style="display:none">
+
+
+<input
+  id="galleryInput"
+  type="file"
+  accept="image/*"
+  multiple
+  style="display:none">
+
+
+<!-- NOVO: CÂMERA NATIVA DO ANDROID -->
+
+<input
+  id="cameraFallbackInput"
+  type="file"
+  accept="image/*"
+  capture="environment"
+  style="display:none">
+
+
+<div
+  id="imageViewer"
+  class="viewer"
+  onclick="closeViewer(event)">
+
+<button
+  class="viewer-close"
+  onclick="closeViewer()">
+
+×
+
+</button>
+
+
+<img
+  id="viewerImage"
+  src=""
+  alt="Imagem">
+
+
+<div
+  id="viewerName"
+  class="viewer-name">
+</div>
+
+</div>
+
+
+<div class="footer">
+NOVA • original launcher
+</div>
+
+
+<script>
+
+/* =========================
+   MODO ESCURO
+========================= */
+
+function applyDarkMode() {
+
+  const dark =
+    localStorage.getItem("novaDarkMode") === "true";
+
+  document.body.classList.toggle("dark", dark);
+
+  const sw =
+    document.getElementById("darkModeSwitch");
+
+  if (sw) {
+    sw.classList.toggle("active", dark);
+  }
+
+}
+
+
+function toggleDarkMode() {
+
+  const dark =
+    !document.body.classList.contains("dark");
+
+  document.body.classList.toggle("dark", dark);
+
+  localStorage.setItem(
+    "novaDarkMode",
+    dark
+  );
+
+  const sw =
+    document.getElementById("darkModeSwitch");
+
+  if (sw) {
+    sw.classList.toggle("active", dark);
+  }
+
+}
+
+
+/* =========================
+   PAPEL DE PAREDE
+========================= */
+
+function openWallpaper() {
+
+  closeWindow("settings");
+
+  openWindow("wallpaperWindow");
+
+}
+
+
+function chooseWallpaper() {
+
+  document
+    .getElementById("wallpaperInput")
+    .click();
+
+}
+
+
+function detectWallpaperBrightness(imageData) {
+
+  let total = 0;
+
+  const data =
+    imageData.data;
+
+  for (
+    let i = 0;
+    i < data.length;
+    i += 16
+  ) {
+
+    const r = data[i];
+    const g = data[i + 1];
+    const b = data[i + 2];
+
+    const brightness =
+      (r * 0.299) +
+      (g * 0.587) +
+      (b * 0.114);
+
+    total += brightness;
+
+  }
+
+  const pixels =
+    Math.ceil(data.length / 16);
+
+  return total / pixels;
+
+}
+
+
+function analyzeWallpaper(dataURL) {
+
+  return new Promise(
+    function(resolve) {
+
+      const img =
+        new Image();
+
+      img.onload =
+        function() {
+
+          const canvas =
+            document.createElement("canvas");
+
+          const size = 100;
+
+          canvas.width = size;
+          canvas.height = size;
+
+          const ctx =
+            canvas.getContext("2d");
+
+          ctx.drawImage(
+            img,
+            0,
+            0,
+            size,
+            size
+          );
+
+          const imageData =
+            ctx.getImageData(
+              0,
+              0,
+              size,
+              size
+            );
+
+          resolve(
+            detectWallpaperBrightness(
+              imageData
+            )
+          );
+
+        };
+
+      img.onerror =
+        function() {
+          resolve(128);
+        };
+
+      img.src = dataURL;
+
+    }
+  );
+
+}
+
+
+document
+  .getElementById("wallpaperInput")
+  .addEventListener(
+    "change",
+    async function(event) {
+
+      const file =
+        event.target.files[0];
+
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+
+        alert("Escolha uma imagem.");
+
+        return;
+
+      }
+
+      const reader =
+        new FileReader();
+
+      reader.onload =
+        async function(e) {
+
+          const image =
+            e.target.result;
+
+          const brightness =
+            await analyzeWallpaper(image);
+
+          localStorage.setItem(
+            "novaWallpaper",
+            image
+          );
+
+          localStorage.removeItem(
+            "novaWallpaperColor"
+          );
+
+          localStorage.setItem(
+            "novaWallpaperDark",
+            brightness < 115
+          );
+
+          applyWallpaper();
+
+        };
+
+      reader.readAsDataURL(file);
+
+    }
+  );
+
+
+function setWallpaperColor(color) {
+
+  localStorage.setItem(
+    "novaWallpaperColor",
+    color
+  );
+
+  localStorage.removeItem(
+    "novaWallpaper"
+  );
+
+  const hex =
+    color.replace("#","");
+
+  const r =
+    parseInt(hex.substring(0,2),16);
+
+  const g =
+    parseInt(hex.substring(2,4),16);
+
+  const b =
+    parseInt(hex.substring(4,6),16);
+
+  const brightness =
+    (r * 0.299) +
+    (g * 0.587) +
+    (b * 0.114);
+
+  localStorage.setItem(
+    "novaWallpaperDark",
+    brightness < 115
+  );
+
+  applyWallpaper();
+
+}
+
+
+function applyWallpaper() {
+
+  const layer =
+    document.getElementById("wallpaperLayer");
+
+  const image =
+    localStorage.getItem("novaWallpaper");
+
+  const color =
+    localStorage.getItem("novaWallpaperColor");
+
+  const darkWallpaper =
+    localStorage.getItem(
+      "novaWallpaperDark"
+    ) === "true";
+
+  document.body.classList.remove(
+    "wallpaper-active",
+    "wallpaper-dark"
+  );
+
+
+  if (image) {
+
+    layer.style.backgroundImage =
+      `url("${image}")`;
+
+    layer.style.backgroundColor = "";
+
+    document.body.classList.add(
+      "wallpaper-active"
+    );
+
+    if (darkWallpaper) {
+
+      document.body.classList.add(
+        "wallpaper-dark"
+      );
+
+      document.getElementById(
+        "wallpaperModeStatus"
+      ).textContent =
+        "Papel escuro detectado • interface clara ativada";
+
+    } else {
+
+      document.getElementById(
+        "wallpaperModeStatus"
+      ).textContent =
+        "Papel claro detectado • interface normal";
+
+    }
+
+    document.getElementById(
+      "wallpaperStatus"
+    ).textContent =
+      "Imagem personalizada";
+
+    return;
+
+  }
+
+
+  if (color) {
+
+    layer.style.backgroundImage =
+      "none";
+
+    layer.style.backgroundColor =
+      color;
+
+    document.body.classList.add(
+      "wallpaper-active"
+    );
+
+    if (darkWallpaper) {
+
+      document.body.classList.add(
+        "wallpaper-dark"
+      );
+
+      document.getElementById(
+        "wallpaperModeStatus"
+      ).textContent =
+        "Cor escura detectada • interface clara ativada";
+
+    } else {
+
+      document.getElementById(
+        "wallpaperModeStatus"
+      ).textContent =
+        "Cor clara detectada • interface normal";
+
+    }
+
+    document.getElementById(
+      "wallpaperStatus"
+    ).textContent =
+      "Cor personalizada";
+
+    document.getElementById(
+      "wallpaperColor"
+    ).value =
+      color;
+
+    return;
+
+  }
+
+
+  layer.style.backgroundImage =
+    "none";
+
+  layer.style.backgroundColor =
+    "";
+
+  document.body.classList.remove(
+    "wallpaper-active",
+    "wallpaper-dark"
+  );
+
+  document.getElementById(
+    "wallpaperStatus"
+  ).textContent =
+    "Fundo original do NOVA";
+
+  document.getElementById(
+    "wallpaperModeStatus"
+  ).textContent =
+    "Detecção automática de contraste ativada";
+
+}
+
+
+function resetWallpaper() {
+
+  localStorage.removeItem(
+    "novaWallpaper"
+  );
+
+  localStorage.removeItem(
+    "novaWallpaperColor"
+  );
+
+  localStorage.removeItem(
+    "novaWallpaperDark"
+  );
+
+  applyWallpaper();
+
+}
+
+
+/* =========================
+   RELÓGIO
+========================= */
+
+function updateClock() {
+
+  const now =
+    new Date();
+
+  document.getElementById(
+    "clock"
+  ).textContent =
+    now.toLocaleTimeString(
+      "pt-BR",
+      {
+        hour:"2-digit",
+        minute:"2-digit"
+      }
+    );
+
+  document.getElementById(
+    "date"
+  ).textContent =
+    now.toLocaleDateString(
+      "pt-BR",
+      {
+        weekday:"short",
+        day:"2-digit",
+        month:"short"
+      }
+    );
+
+}
+
+updateClock();
+
+setInterval(
+  updateClock,
+  1000
+);
+
+
+/* =========================
+   JANELAS
+========================= */
+
+function openWindow(id) {
+
+  const element =
+    document.getElementById(id);
+
+  if (element) {
+
+    element.classList.add(
+      "active"
+    );
+
+  }
+
+}
+
+
+function closeWindow(id) {
+
+  if (id === "cameraWindow") {
+    stopCamera();
+  }
+
+  const element =
+    document.getElementById(id);
+
+  if (element) {
+
+    element.classList.remove(
+      "active"
+    );
+
+  }
+
+}
+
+
+/* =========================
+   CALCULADORA
+========================= */
+
+let calcValue = "";
+
+function addCalc(value) {
+
+  if (calcValue === "Erro") {
+    calcValue = "";
+  }
+
+  calcValue += value;
+
+  updateDisplay();
+
+}
+
+
+function updateDisplay() {
+
+  document.getElementById(
+    "display"
+  ).textContent =
+    calcValue || "0";
+
+}
+
+
+function clearCalc() {
+
+  calcValue = "";
+
+  updateDisplay();
+
+}
+
+
+function backspaceCalc() {
+
+  calcValue =
+    calcValue.slice(0,-1);
+
+  updateDisplay();
+
+}
+
+
+function calculate() {
+
+  if (!calcValue) return;
+
+  try {
+
+    if (
+      !/^[0-9+\-*/().\s]+$/
+        .test(calcValue)
+    ) {
+      throw new Error();
+    }
+
+    const result =
+      Function(
+        '"use strict"; return (' +
+        calcValue +
+        ')'
+      )();
+
+    if (!Number.isFinite(result)) {
+      throw new Error();
+    }
+
+    calcValue =
+      String(result);
+
+    updateDisplay();
+
+  } catch {
+
+    calcValue =
+      "Erro";
+
+    updateDisplay();
+
+  }
+
+}
+
+
+/* =========================
+   CONFIGURAÇÕES
+========================= */
+
+function toggleSwitch(element) {
+
+  element.classList.toggle(
+    "active"
+  );
+
+}
+
+
+/* =========================
+   NOTIFICAÇÕES
+========================= */
+
+
+
+
+
+/* =========================
+   PESQUISA
+========================= */
+
+function novaSearch() {
+
+  const input =
+    document.getElementById(
+      "novaSearch"
+    );
+
+  const results =
+    document.getElementById(
+      "searchResults"
+    );
+
+  const query =
+    input.value
+      .toLowerCase()
+      .trim();
+
+  if (!query) {
+
+    results.style.display =
+      "none";
+
+    results.innerHTML =
+      "";
+
+    return;
+
+  }
+
+
+  const apps = [
+
+    {
+      name:"DIDI World",
+      icon:"◉",
+      action:
+        "location.href='apps/didi-world.html'"
+    },
+
+    {
+      name:"NOVA Browser",
+      icon:"◎",
+      action:
+        "location.href='apps/nova-browser.html'"
+    },
+
+    {
+      name:"Calculadora",
+      icon:"∑",
+      action:
+        "openWindow('calculator')"
+    },
+
+    {
+      name:"Configurações",
+      icon:"⚙",
+      action:
+        "openWindow('settings')"
+    },
+
+    {
+      name:"Papel de parede",
+      icon:"▣",
+      action:
+        "openWallpaper()"
+    },
+
+    {
+      name:"Arquivos",
+      icon:"▣",
+      action:
+        "openWindow('filesWindow')"
+    },
+
+    {
+      name:"NOVA Camera",
+      icon:"📷",
+      action:
+        "openCamera()"
+    },
+
+    {
+      name:"NOVA Gallery",
+      icon:"▧",
+      action:
+        "openGallery()"
+    },
+
+
+
+  ];
+
+
+  const found =
+    apps.filter(
+      app =>
+        app.name
+          .toLowerCase()
+          .includes(query)
+    );
+
+  results.style.display =
+    "block";
+
+  if (!found.length) {
+
+    results.innerHTML = `
+
+      <div class="no-result">
+        Nenhum resultado encontrado
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  results.innerHTML =
+    found.map(
+      app => `
+
+      <button
+        class="search-item"
+        onclick="${app.action}">
+
+        <span
+          class="search-item-icon">
+
+          ${app.icon}
+
+        </span>
+
+        <span>
+          ${app.name}
+        </span>
+
+      </button>
+
+      `
+    ).join("");
+
+}
+
+
+document
+  .getElementById("novaSearch")
+  .addEventListener(
+    "keydown",
+    function(event) {
+
+      if (event.key === "Enter") {
+        novaSearch();
+      }
+
+    }
+  );
+
+
+/* =====================================================
+   ARQUIVOS
+===================================================== */
+
+const NOVA_STORAGE_KEY =
+  "novaFiles";
+
+
+function getNOVAFiles() {
+
+  try {
+
+    return JSON.parse(
+      localStorage.getItem(
+        NOVA_STORAGE_KEY
+      ) || "[]"
+    );
+
+  } catch {
+
+    return [];
+
+  }
+
+}
+
+
+function saveNOVAFiles(files) {
+
+  localStorage.setItem(
+    NOVA_STORAGE_KEY,
+    JSON.stringify(files)
+  );
+
+}
+
+
+function selectNOVAFile() {
+
+  document
+    .getElementById(
+      "novaFileInput"
+    )
+    .click();
+
+}
+
+
+function formatFileSize(bytes) {
+
+  if (bytes < 1024) {
+    return bytes + " B";
+  }
+
+  if (bytes < 1024 * 1024) {
+
+    return (
+      (bytes / 1024).toFixed(1)
+      + " KB"
+    );
+
+  }
+
+  if (bytes < 1024 * 1024 * 1024) {
+
+    return (
+      (bytes / (1024 * 1024)).toFixed(1)
+      + " MB"
+    );
+
+  }
+
+  return (
+    (bytes /
+      (1024 * 1024 * 1024)).toFixed(1)
+    + " GB"
+  );
+
+}
+
+
+function getFileIcon(type) {
+
+  if (type.startsWith("image/")) {
+    return "▧";
+  }
+
+  if (type.startsWith("video/")) {
+    return "▶";
+  }
+
+  if (type.startsWith("audio/")) {
+    return "♫";
+  }
+
+  if (type.includes("pdf")) {
+    return "PDF";
+  }
+
+  if (type.includes("text")) {
+    return "TXT";
+  }
+
+  return "□";
+
+}
+
+
+function readFileAsDataURL(file) {
+
+  return new Promise(
+    function(resolve,reject) {
+
+      const reader =
+        new FileReader();
+
+      reader.onload =
+        function(e) {
+          resolve(e.target.result);
+        };
+
+      reader.onerror =
+        reject;
+
+      reader.readAsDataURL(file);
+
+    }
+  );
+
+}
+
+
+document
+  .getElementById("novaFileInput")
+  .addEventListener(
+    "change",
+    async function(event) {
+
+      const selected =
+        Array.from(
+          event.target.files
+        );
+
+      if (!selected.length) {
+        return;
+      }
+
+      const files =
+        getNOVAFiles();
+
+      let added = 0;
+
+      for (const file of selected) {
+
+        if (
+          file.size >
+          5 * 1024 * 1024
+        ) {
+
+          alert(
+            `"${file.name}" é maior que 5 MB.`
+          );
+
+          continue;
+
+        }
+
+        const currentSize =
+          files.reduce(
+            function(total,item) {
+              return total +
+                Number(item.size);
+            },
+            0
+          );
+
+        if (
+          currentSize +
+          file.size >
+          50 * 1024 * 1024
+        ) {
+
+          alert(
+            `Não há espaço suficiente para "${file.name}".`
+          );
+
+          continue;
+
+        }
+
+        try {
+
+          const data =
+            await readFileAsDataURL(
+              file
+            );
+
+          files.push({
+
+            id:
+              Date.now() +
+              Math.random(),
+
+            name:
+              file.name,
+
+            size:
+              file.size,
+
+            type:
+              file.type ||
+              "application/octet-stream",
+
+            data:
+              data
+
+          });
+
+          added++;
+
+        } catch {
+
+          alert(
+            `Não foi possível adicionar "${file.name}".`
+          );
+
+        }
+
+      }
+
+      if (added) {
+
+        try {
+
+          saveNOVAFiles(files);
+
+        } catch {
+
+          alert(
+            "O armazenamento não aceitou os arquivos."
+          );
+
+        }
+
+      }
+
+      renderNOVAFiles();
+
+      event.target.value = "";
+
+    }
+  );
+
+
+function renderNOVAFiles() {
+
+  const list =
+    document.getElementById(
+      "fileList"
+    );
+
+  const files =
+    getNOVAFiles();
+
+  if (!files.length) {
+
+    list.innerHTML = `
+
+      <div class="file-empty">
+
+        Nenhum arquivo no NOVA.
+
+        <br><br>
+
+        Toque em
+        <b>Adicionar arquivo</b>
+        para começar.
+
+      </div>
+
+    `;
+
+    updateStorage(0);
+
+    return;
+
+  }
+
+  let totalSize = 0;
+
+  list.innerHTML =
+    files.map(
+      function(file) {
+
+        totalSize +=
+          Number(file.size);
+
+        return `
+
+          <div class="file-item">
+
+            <div class="file-icon">
+              ${getFileIcon(file.type)}
+            </div>
+
+            <div class="file-info">
+
+              <div class="file-name">
+                ${escapeHTML(file.name)}
+              </div>
+
+              <div class="file-meta">
+                ${formatFileSize(file.size)}
+              </div>
+
+            </div>
+
+            <button
+              class="file-remove"
+              onclick="removeNOVAFile('${file.id}')">
+
+              ×
+
+            </button>
+
+          </div>
+
+        `;
+
+      }
+    )
+    .join("");
+
+  updateStorage(totalSize);
+
+}
+
+
+function updateStorage(totalSize) {
+
+  const files =
+    getNOVAFiles();
+
+  document.getElementById(
+    "storageText"
+  ).textContent =
+    files.length +
+    (
+      files.length === 1
+        ? " arquivo"
+        : " arquivos"
+    );
+
+  document.getElementById(
+    "storageSize"
+  ).textContent =
+    formatFileSize(totalSize);
+
+  const percent =
+    Math.min(
+      (
+        totalSize /
+        (50 * 1024 * 1024)
+      ) * 100,
+      100
+    );
+
+  document.getElementById(
+    "storageProgress"
+  ).style.width =
+    percent + "%";
+
+}
+
+
+function removeNOVAFile(id) {
+
+  const files =
+    getNOVAFiles()
+      .filter(
+        function(file) {
+
+          return String(file.id)
+            !== String(id);
+
+        }
+      );
+
+  saveNOVAFiles(files);
+
+  renderNOVAFiles();
+
+}
+
+
+function clearNOVAFiles() {
+
+  const files =
+    getNOVAFiles();
+
+  if (!files.length) {
+    return;
+  }
+
+  if (
+    confirm(
+      "Remover todos os arquivos do NOVA?"
+    )
+  ) {
+
+    localStorage.removeItem(
+      NOVA_STORAGE_KEY
+    );
+
+    renderNOVAFiles();
+
+  }
+
+}
+
+
+function escapeHTML(text) {
+
+  return String(text)
+
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =====================================================
+   NOVA GALLERY
+===================================================== */
+
+const NOVA_GALLERY_KEY =
+  "novaGallery";
+
+
+function getGallery() {
+
+  try {
+
+    return JSON.parse(
+      localStorage.getItem(
+        NOVA_GALLERY_KEY
+      ) || "[]"
+    );
+
+  } catch {
+
+    return [];
+
+  }
+
+}
+
+
+function saveGallery(images) {
+
+  try {
+
+    localStorage.setItem(
+      NOVA_GALLERY_KEY,
+      JSON.stringify(images)
+    );
+
+    return true;
+
+  } catch {
+
+    alert(
+      "O armazenamento do navegador ficou sem espaço."
+    );
+
+    return false;
+
+  }
+
+}
+
+
+function openGallery() {
+
+  closeCamera();
+
+  renderGallery();
+
+  openWindow("galleryWindow");
+
+}
+
+
+function selectGalleryImages() {
+
+  document
+    .getElementById(
+      "galleryInput"
+    )
+    .click();
+
+}
+
+
+document
+  .getElementById("galleryInput")
+  .addEventListener(
+    "change",
+    async function(event) {
+
+      const selected =
+        Array.from(
+          event.target.files
+        );
+
+      if (!selected.length) {
+        return;
+      }
+
+      const gallery =
+        getGallery();
+
+      for (const file of selected) {
+
+        if (
+          !file.type.startsWith("image/")
+        ) {
+          continue;
+        }
+
+        if (
+          file.size >
+          5 * 1024 * 1024
+        ) {
+
+          alert(
+            `"${file.name}" é maior que 5 MB.`
+          );
+
+          continue;
+
+        }
+
+        try {
+
+          const data =
+            await readFileAsDataURL(
+              file
+            );
+
+          gallery.push({
+
+            id:
+              Date.now() +
+              Math.random(),
+
+            name:
+              file.name,
+
+            size:
+              file.size,
+
+            type:
+              file.type,
+
+            data:
+              data,
+
+            date:
+              new Date().toISOString()
+
+          });
+
+        } catch {
+
+          alert(
+            `Não foi possível importar "${file.name}".`
+          );
+
+        }
+
+      }
+
+      if (
+        saveGallery(gallery)
+      ) {
+
+        renderGallery();
+
+      }
+
+      event.target.value = "";
+
+    }
+  );
+
+
+function renderGallery() {
+
+  const grid =
+    document.getElementById(
+      "galleryGrid"
+    );
+
+  const gallery =
+    getGallery();
+
+  if (!gallery.length) {
+
+    grid.innerHTML = `
+
+      <div class="gallery-empty">
+
+        Nenhuma imagem na galeria.
+
+        <br><br>
+
+        Tire uma foto com a
+        <b>NOVA Camera</b>
+        ou importe imagens.
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  grid.innerHTML =
+    gallery
+      .map(
+        function(image) {
+
+          return `
+
+            <div class="gallery-item">
+
+              <img
+                src="${image.data}"
+                alt="${escapeHTML(image.name)}"
+                onclick="openViewer('${image.id}')">
+
+              <button
+                class="gallery-delete"
+                onclick="event.stopPropagation(); deleteGalleryImage('${image.id}')">
+
+                ×
+
+              </button>
+
+            </div>
+
+          `;
+
+        }
+      )
+      .join("");
+
+}
+
+
+function openViewer(id) {
+
+  const gallery =
+    getGallery();
+
+  const image =
+    gallery.find(
+      function(item) {
+
+        return String(item.id)
+          === String(id);
+
+      }
+    );
+
+  if (!image) {
+    return;
+  }
+
+  document.getElementById(
+    "viewerImage"
+  ).src =
+    image.data;
+
+  document.getElementById(
+    "viewerName"
+  ).textContent =
+    image.name;
+
+  document.getElementById(
+    "imageViewer"
+  ).classList.add(
+    "show"
+  );
+
+}
+
+
+function closeViewer(event) {
+
+  if (
+    event &&
+    event.target &&
+    event.target.id !==
+    "imageViewer"
+  ) {
+
+    return;
+
+  }
+
+  document.getElementById(
+    "imageViewer"
+  ).classList.remove(
+    "show"
+  );
+
+}
+
+
+function deleteGalleryImage(id) {
+
+  const gallery =
+    getGallery();
+
+  const image =
+    gallery.find(
+      function(item) {
+
+        return String(item.id)
+          === String(id);
+
+      }
+    );
+
+  if (!image) {
+    return;
+  }
+
+  if (
+    !confirm(
+      `Excluir "${image.name}" da galeria?`
+    )
+  ) {
+
+    return;
+
+  }
+
+  const newGallery =
+    gallery.filter(
+      function(item) {
+
+        return String(item.id)
+          !== String(id);
+
+      }
+    );
+
+  saveGallery(
+    newGallery
+  );
+
+  renderGallery();
+
+}
+
+
+function clearGallery() {
+
+  const gallery =
+    getGallery();
+
+  if (!gallery.length) {
+    return;
+  }
+
+  if (
+    confirm(
+      "Excluir todas as imagens da NOVA Gallery?"
+    )
+  ) {
+
+    localStorage.removeItem(
+      NOVA_GALLERY_KEY
+    );
+
+    renderGallery();
+
+  }
+
+}
+
+
+/* =====================================================
+   NOVA CAMERA
+===================================================== */
+
+let cameraStream = null;
+
+let currentCamera =
+  "environment";
+
+
+function openCamera() {
+
+  closeWindow("galleryWindow");
+
+  openWindow("cameraWindow");
+
+}
+
+
+async function startCamera() {
+
+  const video =
+    document.getElementById(
+      "cameraVideo"
+    );
+
+  const placeholder =
+    document.getElementById(
+      "cameraPlaceholder"
+    );
+
+  const status =
+    document.getElementById(
+      "cameraStatus"
+    );
+
+  const capture =
+    document.getElementById(
+      "captureButton"
+    );
+
+
+  stopCamera();
+
+
+  if (
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia
+  ) {
+
+    status.innerHTML =
+      "Câmera interna indisponível.<br><b>Use o botão Tirar foto.</b>";
+
+    capture.disabled =
+      false;
+
+    return;
+
+  }
+
+
+  try {
+
+    cameraStream =
+      await navigator.mediaDevices.getUserMedia({
+
+        video: {
+          facingMode:
+            currentCamera
+        },
+
+        audio:false
+
+      });
+
+
+    video.srcObject =
+      cameraStream;
+
+    placeholder.style.display =
+      "none";
+
+    capture.disabled =
+      false;
+
+    status.textContent =
+      "Câmera ativa • pronta para fotografar.";
+
+  } catch(error) {
+
+    capture.disabled =
+      false;
+
+    placeholder.style.display =
+      "flex";
+
+    status.innerHTML =
+      "A câmera interna não pôde ser aberta.<br><b>Toque em Tirar foto para usar a câmera do Android.</b>";
+
+  }
+
+}
+
+
+/* =====================================================
+   NOVO FALLBACK: CÂMERA DO ANDROID
+===================================================== */
+
+function openNativeCamera() {
+
+  document
+    .getElementById(
+      "cameraFallbackInput"
+    )
+    .click();
+
+}
+
+
+document
+  .getElementById(
+    "cameraFallbackInput"
+  )
+  .addEventListener(
+    "change",
+    async function(event) {
+
+      const file =
+        event.target.files[0];
+
+      if (!file) {
+        return;
+      }
+
+
+      if (
+        !file.type.startsWith("image/")
+      ) {
+
+        alert("A câmera não retornou uma imagem.");
+
+        event.target.value = "";
+
+        return;
+
+      }
+
+
+      try {
+
+        const data =
+          await readFileAsDataURL(
+            file
+          );
+
+        const gallery =
+          getGallery();
+
+        const now =
+          new Date();
+
+        const name =
+          "NOVA_" +
+          now.getFullYear() +
+          "-" +
+          String(
+            now.getMonth() + 1
+          ).padStart(2,"0") +
+          "-" +
+          String(
+            now.getDate()
+          ).padStart(2,"0") +
+          "_" +
+          String(
+            now.getHours()
+          ).padStart(2,"0") +
+          "-" +
+          String(
+            now.getMinutes()
+          ).padStart(2,"0") +
+          "-" +
+          String(
+            now.getSeconds()
+          ).padStart(2,"0") +
+          ".jpg";
+
+
+        gallery.unshift({
+
+          id:
+            Date.now() +
+            Math.random(),
+
+          name:
+            name,
+
+          size:
+            file.size,
+
+          type:
+            file.type,
+
+          data:
+            data,
+
+          date:
+            now.toISOString()
+
+        });
+
+
+        if (
+          saveGallery(gallery)
+        ) {
+
+          document.getElementById(
+            "cameraStatus"
+          ).textContent =
+            "Foto tirada e salva na NOVA Gallery ✓";
+
+        }
+
+      } catch(error) {
+
+        alert(
+          "Não foi possível salvar a foto."
+        );
+
+      }
+
+
+      event.target.value = "";
+
+    }
+  );
+
+
+function stopCamera() {
+
+  if (cameraStream) {
+
+    cameraStream
+      .getTracks()
+      .forEach(
+        function(track) {
+
+          track.stop();
+
+        }
+      );
+
+    cameraStream =
+      null;
+
+  }
+
+
+  const video =
+    document.getElementById(
+      "cameraVideo"
+    );
+
+  if (video) {
+
+    video.srcObject =
+      null;
+
+  }
+
+
+  const capture =
+    document.getElementById(
+      "captureButton"
+    );
+
+  if (capture) {
+
+    capture.disabled =
+      false;
+
+  }
+
+
+  const placeholder =
+    document.getElementById(
+      "cameraPlaceholder"
+    );
+
+  if (placeholder) {
+
+    placeholder.style.display =
+      "flex";
+
+  }
+
+}
+
+
+function closeCamera() {
+
+  stopCamera();
+
+  closeWindowWithoutCamera(
+    "cameraWindow"
+  );
+
+}
+
+
+function closeWindowWithoutCamera(id) {
+
+  const element =
+    document.getElementById(id);
+
+  if (element) {
+
+    element.classList.remove(
+      "active"
+    );
+
+  }
+
+}
+
+
+async function switchCamera() {
+
+  currentCamera =
+    currentCamera ===
+    "environment"
+      ? "user"
+      : "environment";
+
+
+  if (cameraStream) {
+
+    await startCamera();
+
+  } else {
+
+    document.getElementById(
+      "cameraStatus"
+    ).textContent =
+      currentCamera === "environment"
+        ? "Câmera traseira selecionada."
+        : "Câmera frontal selecionada.";
+
+  }
+
+}
+
+
+function capturePhoto() {
+
+  /*
+
+    Se a câmera interna estiver funcionando,
+    captura diretamente do vídeo.
+
+    Se estiver bloqueada pelo QuickEdit,
+    abre a câmera nativa do Android.
+
+  */
+
+  if (!cameraStream) {
+
+    openNativeCamera();
+
+    return;
+
+  }
+
+
+  const video =
+    document.getElementById(
+      "cameraVideo"
+    );
+
+  if (
+    !video.videoWidth ||
+    !video.videoHeight
+  ) {
+
+    openNativeCamera();
+
+    return;
+
+  }
+
+
+  const canvas =
+    document.createElement(
+      "canvas"
+    );
+
+  canvas.width =
+    video.videoWidth;
+
+  canvas.height =
+    video.videoHeight;
+
+
+  const ctx =
+    canvas.getContext(
+      "2d"
+    );
+
+
+  ctx.drawImage(
+    video,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+
+  const data =
+    canvas.toDataURL(
+      "image/jpeg",
+      0.88
+    );
+
+
+  const gallery =
+    getGallery();
+
+  const now =
+    new Date();
+
+
+  const name =
+    "NOVA_" +
+    now.getFullYear() +
+    "-" +
+    String(
+      now.getMonth() + 1
+    ).padStart(2,"0") +
+    "-" +
+    String(
+      now.getDate()
+    ).padStart(2,"0") +
+    "_" +
+    String(
+      now.getHours()
+    ).padStart(2,"0") +
+    "-" +
+    String(
+      now.getMinutes()
+    ).padStart(2,"0") +
+    "-" +
+    String(
+      now.getSeconds()
+    ).padStart(2,"0") +
+    ".jpg";
+
+
+  gallery.unshift({
+
+    id:
+      Date.now() +
+      Math.random(),
+
+    name:
+      name,
+
+    size:
+      Math.round(
+        data.length *
+        0.75
+      ),
+
+    type:
+      "image/jpeg",
+
+    data:
+      data,
+
+    date:
+      now.toISOString()
+
+  });
+
+
+  if (
+    saveGallery(gallery)
+  ) {
+
+    document.getElementById(
+      "cameraStatus"
+    ).textContent =
+      "Foto salva na NOVA Gallery ✓";
+
+  }
+
+}
+
+
+/* =========================
+   FECHAR JANELAS
+========================= */
+
+document.addEventListener(
+  "click",
+  function(event) {
+
+    const clickedInsideWindow =
+      event.target.closest(
+        ".window"
+      );
+
+    const clickedFloor =
+      event.target.closest(
+        ".floor"
+      );
+
+
+    if (
+      !clickedInsideWindow &&
+      !clickedFloor
+    ) {
+
+      document
+        .querySelectorAll(
+          ".window.active"
+        )
+        .forEach(
+          function(win) {
+
+            if (
+              win.id ===
+              "cameraWindow"
+            ) {
+
+              closeCamera();
+
+            } else {
+
+              win.classList.remove(
+                "active"
+              );
+
+            }
+
+          }
+        );
+
+    }
+
+
+    const search =
+      document.querySelector(
+        ".nova-search"
+      );
+
+    const results =
+      document.getElementById(
+        "searchResults"
+      );
+
+
+    if (
+      search &&
+      results &&
+      !search.contains(event.target) &&
+      !results.contains(event.target)
+    ) {
+
+      results.style.display =
+        "none";
+
+    }
+
+  }
+);
+
+
+
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+
+applyDarkMode();
+
+applyWallpaper();
+
+renderNOVAFiles();
+
+renderGallery();
+
+/* =========================
+   NOVA PAINT - MOTOR
+========================= */
+
+let paintCanvas = null;
+let paintCtx = null;
+
+let painting = false;
+let currentPaintTool = "pencil";
+let lastX = 0;
+let lastY = 0;
+
+
+function initPaint() {
+
+  paintCanvas =
+    document.getElementById("simplePaint");
+
+  if (!paintCanvas) return;
+
+  paintCtx =
+    paintCanvas.getContext("2d");
+
+  paintCtx.lineCap = "round";
+  paintCtx.lineJoin = "round";
+
+  /* fundo branco */
+  paintCtx.fillStyle = "#ffffff";
+  paintCtx.fillRect(
+    0,
+    0,
+    paintCanvas.width,
+    paintCanvas.height
+  );
+
+}
+
+
+/* ESCOLHER FERRAMENTA */
+
+function paintTool(tool) {
+
+  currentPaintTool = tool;
+
+  const pencil =
+    document.getElementById("paintPencilBtn");
+
+  const eraser =
+    document.getElementById("paintEraserBtn");
+
+  if (pencil)
+    pencil.classList.toggle(
+      "active",
+      tool === "pencil"
+    );
+
+  if (eraser)
+    eraser.classList.toggle(
+      "active",
+      tool === "eraser"
+    );
+}
+
+
+/* PEGAR POSIÇÃO DO TOQUE/MOUSE */
+
+function getPaintPosition(event) {
+
+  const rect =
+    paintCanvas.getBoundingClientRect();
+
+  return {
+
+    x:
+      (event.clientX - rect.left) *
+      (paintCanvas.width / rect.width),
+
+    y:
+      (event.clientY - rect.top) *
+      (paintCanvas.height / rect.height)
+
+  };
+
+}
+
+
+/* COMEÇAR DESENHO */
+
+function startPaint(event) {
+
+  if (!paintCanvas || !paintCtx)
+    return;
+
+  painting = true;
+
+  const pos =
+    getPaintPosition(event);
+
+  lastX = pos.x;
+  lastY = pos.y;
+
+  paintCanvas.setPointerCapture(
+    event.pointerId
+  );
+
+}
+
+
+/* DESENHAR */
+
+function drawPaint(event) {
+
+  if (!painting || !paintCtx)
+    return;
+
+  const pos =
+    getPaintPosition(event);
+
+  const color =
+    document.getElementById("paintColor");
+
+  const size =
+    document.getElementById("paintSize");
+
+  paintCtx.lineWidth =
+    size ? Number(size.value) : 5;
+
+  if (currentPaintTool === "eraser") {
+
+    paintCtx.globalCompositeOperation =
+      "destination-out";
+
+  } else {
+
+    paintCtx.globalCompositeOperation =
+      "source-over";
+
+    paintCtx.strokeStyle =
+      color ? color.value : "#3578ff";
+
+  }
+
+  paintCtx.beginPath();
+
+  paintCtx.moveTo(lastX, lastY);
+
+  paintCtx.lineTo(pos.x, pos.y);
+
+  paintCtx.stroke();
+
+  lastX = pos.x;
+  lastY = pos.y;
+
+}
+
+
+/* TERMINAR DESENHO */
+
+function stopPaint(event) {
+
+  if (!painting)
+    return;
+
+  painting = false;
+
+  paintCtx.globalCompositeOperation =
+    "source-over";
+
+}
+
+
+/* LIMPAR */
+
+function clearPaint() {
+
+  if (!paintCanvas || !paintCtx)
+    return;
+
+  paintCtx.globalCompositeOperation =
+    "source-over";
+
+  paintCtx.fillStyle =
+    "#ffffff";
+
+  paintCtx.fillRect(
+    0,
+    0,
+    paintCanvas.width,
+    paintCanvas.height
+  );
+
+}
+
+
+/* SALVAR */
+
+function savePaint() {
+
+  if (!paintCanvas)
+    return;
+
+  const link =
+    document.createElement("a");
+
+  link.download =
+    "nova-paint.png";
+
+  link.href =
+    paintCanvas.toDataURL("image/png");
+
+  link.click();
+
+}
+
+
+/* EVENTOS DO MOUSE / TOQUE */
+
+function setupPaint() {
+
+  if (!paintCanvas)
+    return;
+
+  paintCanvas.addEventListener(
+    "pointerdown",
+    startPaint
+  );
+
+  paintCanvas.addEventListener(
+    "pointermove",
+    drawPaint
+  );
+
+  paintCanvas.addEventListener(
+    "pointerup",
+    stopPaint
+  );
+
+  paintCanvas.addEventListener(
+    "pointercancel",
+    stopPaint
+  );
+
+}
+
+
+/* ESPERAR A PÁGINA CARREGAR */
+
+setTimeout(function () {
+
+  initPaint();
+
+  setupPaint();
+
+}, 100);
+/* =========================
+   NOVA — CONTROLE DE WIDGETS
+========================= */
+
+let widgetsEnabled =
+  localStorage.getItem("novaWidgetsEnabled") === "true";
+
+
+function updateWidgetsToggle() {
+
+  const button =
+    document.getElementById("widgetsMasterToggle");
+
+  if (!button) return;
+
+  button.classList.toggle(
+    "active",
+    widgetsEnabled
+  );
+}
+
+
+function toggleWidgets() {
+
+  widgetsEnabled =
+    !widgetsEnabled;
+
+  localStorage.setItem(
+    "novaWidgetsEnabled",
+    widgetsEnabled
+  );
+
+  updateWidgetsToggle();
+
+  const battery =
+    document.getElementById("novaBatteryWidget");
+
+  if (battery) {
+
+    battery.style.display =
+      widgetsEnabled ? "block" : "none";
+
+  }
+}
+
+
+setTimeout(function () {
+
+  updateWidgetsToggle();
+
+}, 100);
+/* =========================
+   NOVA — WIDGET RELÓGIO
+========================= */
+
+function updateClockWidget() {
+
+  const widgets =
+    document.getElementById("novaWidgets");
+
+  const clock =
+    document.getElementById("novaClock");
+
+  const date =
+    document.getElementById("novaDate");
+
+  if (!widgets || !clock || !date) return;
+
+  widgets.classList.toggle(
+    "active",
+    widgetsEnabled
+  );
+
+  if (!widgetsEnabled) return;
+
+  const now = new Date();
+
+  clock.textContent =
+    now.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+
+  const dateText =
+    now.toLocaleDateString("pt-BR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long"
+    });
+
+  date.textContent =
+    dateText.charAt(0).toUpperCase() +
+    dateText.slice(1);
+}
+
+
+/* Atualizar o relógio */
+
+updateClockWidget();
+
+
+/* Atualizar a cada segundo */
+
+setInterval(
+  updateClockWidget,
+  1000
+);
+/* =========================
+   NOVA — ARRASTAR WIDGET
+========================= */
+
+let draggingWidget = false;
+
+let widgetStartX = 0;
+let widgetStartY = 0;
+
+let widgetStartLeft = 0;
+let widgetStartTop = 0;
+
+
+function startWidgetDrag(event) {
+
+  const widget =
+    document.getElementById("novaWidgets");
+
+  if (!widget) return;
+
+  draggingWidget = true;
+
+  widget.classList.add("dragging");
+
+  widgetStartX = event.clientX;
+  widgetStartY = event.clientY;
+
+  const rect =
+    widget.getBoundingClientRect();
+
+  widgetStartLeft = rect.left;
+  widgetStartTop = rect.top;
+
+  widget.style.position = "fixed";
+  widget.style.margin = "0";
+
+  event.preventDefault();
+
+}
+
+
+function moveWidget(event) {
+
+  if (!draggingWidget) return;
+
+  event.preventDefault();
+
+  const widget =
+    document.getElementById("novaWidgets");
+
+  if (!widget) return;
+
+  const x =
+    widgetStartLeft +
+    (event.clientX - widgetStartX);
+
+  const y =
+    widgetStartTop +
+    (event.clientY - widgetStartY);
+
+  widget.style.left = x + "px";
+  widget.style.top = y + "px";
+}
+
+
+function stopWidgetDrag(event) {
+
+  if (!draggingWidget) return;
+
+  event.preventDefault();
+
+  draggingWidget = false;
+
+  const widget =
+    document.getElementById("novaWidgets");
+
+  if (widget) {
+    widget.classList.remove("dragging");
+  }
+}
+
+
+function setupWidgetDrag() {
+
+  const widget =
+    document.getElementById("novaWidgets");
+
+  if (!widget) return;
+
+  widget.addEventListener(
+    "pointerdown",
+    startWidgetDrag,
+    { passive: false }
+  );
+
+  widget.addEventListener(
+    "pointermove",
+    moveWidget,
+    { passive: false }
+  );
+
+  widget.addEventListener(
+    "pointerup",
+    stopWidgetDrag,
+    { passive: false }
+  );
+
+  widget.addEventListener(
+    "pointercancel",
+    stopWidgetDrag,
+    { passive: false }
+  );
+}
+
+
+setTimeout(function () {
+
+  setupWidgetDrag();
+
+}, 300);
+/* =========================
+   NOVA — WIDGET BATERIA
+========================= */
+
+async function updateBatteryWidget() {
+const topPercent =
+  document.getElementById("topBatteryPercent");
+
+const topFill =
+  document.getElementById("topBatteryFill");
+  
+  const percent =
+    document.getElementById("batteryPercent");
+
+  const fill =
+    document.getElementById("batteryFill");
+
+  const status =
+    document.getElementById("batteryStatus");
+
+  if (!percent || !fill || !status) return;
+
+  if (!navigator.getBattery) {
+
+    percent.textContent = "--%";
+    status.textContent =
+      "Bateria não disponível neste navegador";
+
+    fill.style.width = "0%";
+
+    return;
+  }
+
+  try {
+
+    const battery =
+      await navigator.getBattery();
+
+    function refreshBattery() {
+
+      const level =
+        Math.round(
+          battery.level * 100
+        );
+
+      percent.textContent =
+        level + "%";
+
+      fill.style.width =
+        level + "%";
+if (topPercent) {
+  topPercent.textContent =
+    level + "%";
+}
+
+if (topFill) {
+  topFill.style.width =
+    level + "%";
+}
+      if (battery.charging) {
+
+        status.textContent =
+          "Carregando";
+
+      } else {
+
+        status.textContent =
+          "Em uso";
+
+      }
+
+    }
+
+    refreshBattery();
+
+    battery.addEventListener(
+      "levelchange",
+      refreshBattery
+    );
+
+    battery.addEventListener(
+      "chargingchange",
+      refreshBattery
+    );
+
+  } catch (error) {
+
+    percent.textContent = "--%";
+
+    status.textContent =
+      "Não foi possível verificar";
+
+  }
+}
+
+updateBatteryWidget();
+/* NOVA — ESCALA */
+
+function setNovaScale(scale) {
+
+  document.body.classList.remove(
+    "nova-scale-80",
+    "nova-scale-90",
+    "nova-scale-100",
+    "nova-scale-110",
+    "nova-scale-120",
+    "nova-scale-130",
+    "nova-scale-140"
+  );
+
+  document.body.classList.add(
+    "nova-scale-" + scale
+  );
+
+  localStorage.setItem(
+    "novaScale",
+    scale
+  );
+
+  updateScaleButtons(scale);
+}
+
+
+function updateScaleButtons(scale) {
+
+  const buttons =
+    document.querySelectorAll(".scale-option");
+
+  buttons.forEach(function(button) {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.scale === String(scale)
+    );
+
+  });
+}
+
+
+function loadNovaScale() {
+
+  const savedScale =
+    localStorage.getItem("novaScale") || "100";
+
+  setNovaScale(Number(savedScale));
+}
+
+
+setTimeout(function() {
+  loadNovaScale();
+}, 100);
+function minimizeWindow(id) {
+  const windowElement = document.getElementById(id);
+
+  if (!windowElement) return;
+
+  windowElement.classList.toggle("window-minimized");
+}
+
+function setNovaFont(font) {
+
+  document.body.classList.remove(
+    "nova-font-default",
+    "nova-font-modern",
+    "nova-font-rounded",
+    "nova-font-serif",
+    "nova-font-mono"
+  );
+
+  document.body.classList.add(
+    "nova-font-" + font
+  );
+
+  localStorage.setItem(
+    "novaFont",
+    font
+  );
+
+  updateFontButtons(font);
+}
+
+function updateFontButtons(font) {
+
+  const buttons =
+    document.querySelectorAll(".font-option");
+
+  buttons.forEach(function(button) {
+
+    button.classList.toggle(
+      "active",
+      button.dataset.font === font
+    );
+
+  });
+}
+
+function loadNovaFont() {
+
+  const saved =
+    localStorage.getItem("novaFont")
+    || "default";
+
+  setNovaFont(saved);
+}
+
+loadNovaFont();
+let draggingBattery = false;
+let batteryStartX = 0;
+let batteryStartY = 0;
+let batteryStartLeft = 0;
+let batteryStartTop = 0;
+
+function startBatteryDrag(event) {
+  const widget = document.getElementById("novaBatteryWidget");
+  if (!widget) return;
+
+  draggingBattery = true;
+
+  batteryStartX = event.clientX;
+  batteryStartY = event.clientY;
+
+  const rect = widget.getBoundingClientRect();
+
+  batteryStartLeft = rect.left;
+  batteryStartTop = rect.top;
+
+  widget.style.position = "fixed";
+  widget.style.margin = "0";
+
+  widget.classList.add("dragging");
+
+  event.preventDefault();
+}
+
+function moveBatteryDrag(event) {
+  if (!draggingBattery) return;
+
+  const widget = document.getElementById("novaBatteryWidget");
+  if (!widget) return;
+
+  const x =
+    batteryStartLeft +
+    (event.clientX - batteryStartX);
+
+  const y =
+    batteryStartTop +
+    (event.clientY - batteryStartY);
+
+  widget.style.left = x + "px";
+  widget.style.top = y + "px";
+  widget.style.right = "auto";
+
+  event.preventDefault();
+}
+
+function stopBatteryDrag() {
+  draggingBattery = false;
+
+  const widget =
+    document.getElementById("novaBatteryWidget");
+
+  if (widget) {
+    widget.classList.remove("dragging");
+  }
+}
+
+function setupBatteryDrag() {
+  const widget =
+    document.getElementById("novaBatteryWidget");
+
+  if (!widget) return;
+
+  widget.addEventListener(
+    "pointerdown",
+    startBatteryDrag,
+    { passive:false }
+  );
+
+  widget.addEventListener(
+    "pointermove",
+    moveBatteryDrag,
+    { passive:false }
+  );
+
+  widget.addEventListener(
+    "pointerup",
+    stopBatteryDrag,
+    { passive:false }
+  );
+
+  widget.addEventListener(
+    "pointercancel",
+    stopBatteryDrag,
+    { passive:false }
+  );
+}
+
+setTimeout(function() {
+  setupBatteryDrag();
+}, 300);
+/* =====================================
+   NOVA — CONFIGURAÇÃO INICIAL
+===================================== */
+
+let novaSetup = {
+  theme: "dark",
+  accent: "#ffffff",
+  grid: "5x5"
+};
+
+
+function novaNextStep(step) {
+
+  document
+    .querySelectorAll(".nova-step")
+    .forEach(function(el) {
+      el.style.display = "none";
+    });
+
+  const next =
+    document.getElementById(
+      "novaStep" + step
+    );
+
+  if (next) {
+    next.style.display = "block";
+  }
+
+  if (step === 7) {
+    novaUpdateSummary();
+  }
+}
+
+
+function novaChooseTheme(theme, button) {
+
+  novaSetup.theme = theme;
+
+  document
+    .querySelectorAll(".nova-choice-grid button")
+    .forEach(function(btn) {
+      btn.style.borderColor = "#30343d";
+    });
+
+  button.style.borderColor = "#ffffff";
+}
+
+
+function novaChooseAccent(color, button) {
+
+  novaSetup.accent = color;
+
+  document
+    .querySelectorAll(".nova-colors button")
+    .forEach(function(btn) {
+      btn.style.outline = "none";
+    });
+
+  button.style.outline =
+    "3px solid #ffffff";
+}
+
+
+function novaChooseGrid(grid, button) {
+
+  novaSetup.grid = grid;
+
+  document
+    .querySelectorAll(".nova-choice-grid button")
+    .forEach(function(btn) {
+      btn.style.borderColor = "#30343d";
+    });
+
+  button.style.borderColor = "#ffffff";
+}
+
+
+function novaUpdateSummary() {
+
+  const name =
+    document.getElementById(
+      "novaLauncherName"
+    ).value || "NOVA Launcher";
+
+  const widgets =
+    document.getElementById(
+      "novaSetupWidgets"
+    ).checked;
+
+  const nav =
+    document.getElementById(
+      "novaSetupNav"
+    ).checked;
+
+  const animations =
+    document.getElementById(
+      "novaSetupAnimations"
+    ).checked;
+
+  document.getElementById(
+    "novaSetupSummary"
+  ).innerHTML = `
+
+    <strong>Nome:</strong> ${name}<br>
+
+    <strong>Tema:</strong>
+    ${novaSetup.theme}<br>
+
+    <strong>Cor:</strong>
+    ${novaSetup.accent}<br>
+
+    <strong>Grade:</strong>
+    ${novaSetup.grid}<br>
+
+    <strong>Widgets:</strong>
+    ${widgets ? "Ativados" : "Desativados"}<br>
+
+    <strong>Navegação:</strong>
+    ${nav ? "Ativada" : "Desativada"}<br>
+
+    <strong>Animações:</strong>
+    ${animations ? "Ativadas" : "Desativadas"}
+
+  `;
+}
+
+
+function novaFinishSetup() {
+
+  const name =
+    document.getElementById(
+      "novaLauncherName"
+    ).value || "NOVA Launcher";
+
+  const widgets =
+    document.getElementById(
+      "novaSetupWidgets"
+    ).checked;
+
+  const nav =
+    document.getElementById(
+      "novaSetupNav"
+    ).checked;
+
+  const animations =
+    document.getElementById(
+      "novaSetupAnimations"
+    ).checked;
+
+
+  localStorage.setItem(
+    "novaSetupComplete",
+    "true"
+  );
+
+  localStorage.setItem(
+    "novaLauncherName",
+    name
+  );
+
+  localStorage.setItem(
+    "novaTheme",
+    novaSetup.theme
+  );
+
+  localStorage.setItem(
+    "novaAccent",
+    novaSetup.accent
+  );
+
+  localStorage.setItem(
+    "novaGrid",
+    novaSetup.grid
+  );
+
+  localStorage.setItem(
+    "novaWidgetsEnabled",
+    widgets
+  );
+
+  localStorage.setItem(
+    "novaNavigationEnabled",
+    nav
+  );
+
+  localStorage.setItem(
+    "novaAnimationsEnabled",
+    animations
+  );
+
+
+  const setup =
+    document.getElementById(
+      "novaSetup"
+    );
+
+  setup.style.opacity = "0";
+
+  setup.style.transition =
+    "opacity .3s ease";
+
+
+  setTimeout(function() {
+
+    setup.style.display = "none";
+
+  }, 300);
+}
+
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function() {
+
+    if (
+      localStorage.getItem(
+        "novaSetupComplete"
+      ) === "true"
+    ) {
+
+      document.getElementById(
+        "novaSetup"
+      ).style.display = "none";
+
+    }
+
+  }
+);
+/* =========================================
+   NEXA — GESTO LATERAL
+========================================= */
+
+(function () {
+
+  const gestureArea =
+    document.getElementById(
+      "nexaGestureArea"
+    );
+
+  if (!gestureArea) {
+    return;
+  }
+
+
+  let startX = 0;
+  let startY = 0;
+  let dragging = false;
+
+
+  gestureArea.addEventListener(
+    "touchstart",
+    function (event) {
+
+      const touch =
+        event.touches[0];
+
+      startX =
+        touch.clientX;
+
+      startY =
+        touch.clientY;
+
+      dragging = true;
+
+      gestureArea.classList.add(
+        "nexa-dragging"
+      );
+
+    },
+    { passive: true }
+  );
+
+
+  gestureArea.addEventListener(
+    "touchmove",
+    function (event) {
+
+      if (!dragging) {
+        return;
+      }
+
+      const touch =
+        event.touches[0];
+
+      const distanceX =
+        touch.clientX - startX;
+
+      const distanceY =
+        Math.abs(
+          touch.clientY - startY
+        );
+
+
+      /*
+       * O gesto precisa começar
+       * na borda esquerda e seguir
+       * principalmente para a direita.
+       */
+
+      if (
+        distanceX > 45 &&
+        distanceX > distanceY
+      ) {
+
+        openNexaPanel();
+
+        dragging = false;
+
+        gestureArea.classList.remove(
+          "nexa-dragging"
+        );
+
+      }
+
+    },
+    { passive: true }
+  );
+
+
+  gestureArea.addEventListener(
+    "touchend",
+    function () {
+
+      dragging = false;
+
+      gestureArea.classList.remove(
+        "nexa-dragging"
+      );
+
+    },
+    { passive: true }
+  );
+
+
+})();
+/* =========================================
+   NEXA — PAINEL MODERNO
+========================================= */
+
+function openNexaPanel() {
+
+  const panel =
+    document.getElementById(
+      "nexaNotificationPanel"
+    );
+
+  if (panel) {
+    panel.classList.add("show");
+  }
+
+}
+
+
+function closeNexaPanel() {
+
+  const panel =
+    document.getElementById(
+      "nexaNotificationPanel"
+    );
+
+  if (panel) {
+    panel.classList.remove("show");
+  }
+
+}
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeNexaPanel();
+});
+
+document.getElementById("nexaNotificationPanel")?.addEventListener(
+  "click",
+  function(event) {
+    if (event.target === this) closeNexaPanel();
+  }
+);
+
+
+function nexaToggleControl(button) {
+
+  button.classList.toggle("active");
+
+}
+
+
+function nexaChangeBrightness(value) {
+
+  const brightness =
+    0.55 + (value / 100) * 0.45;
+
+  document.documentElement.style
+    .setProperty(
+      "--nexa-brightness",
+      brightness
+    );
+
+}
+
+
+function nexaClearNotifications() {
+
+  const notifications =
+    document.querySelectorAll(
+      ".nexa-modern-notification"
+    );
+
+  notifications.forEach(
+    function(notification) {
+
+      notification.remove();
+
+    }
+  );
+
+}
+/* =========================================
+   NEXA — GESTO LATERAL
+========================================= */
+
+(function () {
+
+  const area =
+    document.getElementById(
+      "nexaGestureArea"
+    );
+
+  if (!area) {
+    return;
+  }
+
+  let startX = 0;
+  let startY = 0;
+
+  let dragging = false;
+
+
+  area.addEventListener(
+    "touchstart",
+    function (event) {
+
+      const touch =
+        event.touches[0];
+
+      startX =
+        touch.clientX;
+
+      startY =
+        touch.clientY;
+
+      dragging = true;
+
+      area.classList.add(
+        "dragging"
+      );
+
+    },
+    { passive: true }
+  );
+
+
+  area.addEventListener(
+    "touchmove",
+    function (event) {
+
+      if (!dragging) {
+        return;
+      }
+
+      const touch =
+        event.touches[0];
+
+      const distanceX =
+        touch.clientX - startX;
+
+      const distanceY =
+        Math.abs(
+          touch.clientY - startY
+        );
+
+
+      if (
+        distanceX >= 50 &&
+        distanceX > distanceY
+      ) {
+
+        openNexaPanel();
+
+        dragging = false;
+
+        area.classList.remove(
+          "dragging"
+        );
+
+      }
+
+    },
+    { passive: true }
+  );
+
+
+  area.addEventListener(
+    "touchend",
+    function () {
+
+      dragging = false;
+
+      area.classList.remove(
+        "dragging"
+      );
+
+    },
+    { passive: true }
+  );
+
+
+})();
+</script>
+<!-- =====================================
+     NOVA — CONFIGURAÇÃO INICIAL
+===================================== -->
+
+<div id="novaSetup" class="nova-setup">
+
+  <div class="nova-setup-box">
+
+    <div class="nova-setup-header">
+      <div class="nova-setup-logo">NEXA</div>
+      <div class="nova-setup-subtitle">
+        Configuração inicial
+      </div>
+    </div>
+
+
+    <!-- ETAPA 1 -->
+
+    <div id="novaStep1" class="nova-step">
+
+      <div class="nova-icon">N</div>
+
+      <h1>Bem-vindo ao NEXA</h1>
+
+      <p>
+        Vamos configurar seu Launcher
+        antes de começar.
+      </p>
+
+      <button class="nova-primary"
+              onclick="novaNextStep(2)">
+        Começar
+      </button>
+
+    </div>
+
+
+    <!-- ETAPA 2 -->
+
+    <div id="novaStep2"
+         class="nova-step"
+         style="display:none;">
+
+      <h2>Tema</h2>
+
+      <p>Escolha a aparência do NEXA.</p>
+
+      <div class="nova-choice-grid">
+
+        <button onclick="novaChooseTheme('dark', this)">
+          <strong>Escuro</strong>
+          <span>Interface escura</span>
+        </button>
+
+        <button onclick="novaChooseTheme('light', this)">
+          <strong>Claro</strong>
+          <span>Interface clara</span>
+        </button>
+
+        <button onclick="novaChooseTheme('auto', this)">
+          <strong>Automático</strong>
+          <span>Seguir o sistema</span>
+        </button>
+
+      </div>
+
+      <button class="nova-primary"
+              onclick="novaNextStep(3)">
+        Continuar
+      </button>
+
+    </div>
+
+
+    <!-- ETAPA 3 -->
+
+    <div id="novaStep3"
+         class="nova-step"
+         style="display:none;">
+
+      <h2>Cor de destaque</h2>
+
+      <p>Escolha a cor principal do Launcher.</p>
+
+      <div class="nova-colors">
+
+        <button
+          style="background:#ffffff"
+          onclick="novaChooseAccent('#ffffff', this)">
+        </button>
+
+        <button
+          style="background:#6ea8ff"
+          onclick="novaChooseAccent('#6ea8ff', this)">
+        </button>
+
+        <button
+          style="background:#9b7cff"
+          onclick="novaChooseAccent('#9b7cff', this)">
+        </button>
+
+        <button
+          style="background:#ff6b81"
+          onclick="novaChooseAccent('#ff6b81', this)">
+        </button>
+
+        <button
+          style="background:#4fd1a5"
+          onclick="novaChooseAccent('#4fd1a5', this)">
+        </button>
+
+        <button
+          style="background:#ffb347"
+          onclick="novaChooseAccent('#ffb347', this)">
+        </button>
+
+      </div>
+
+      <button class="nova-primary"
+              onclick="novaNextStep(4)">
+        Continuar
+      </button>
+
+    </div>
+
+
+    <!-- ETAPA 4 -->
+
+    <div id="novaStep4"
+         class="nova-step"
+         style="display:none;">
+
+      <h2>Layout</h2>
+
+      <p>Escolha a quantidade de aplicativos por linha.</p>
+
+      <div class="nova-choice-grid">
+
+        <button onclick="novaChooseGrid('4x4', this)">
+          <strong>4 × 4</strong>
+          <span>Mais espaçado</span>
+        </button>
+
+        <button onclick="novaChooseGrid('5x5', this)">
+          <strong>5 × 5</strong>
+          <span>Equilibrado</span>
+        </button>
+
+        <button onclick="novaChooseGrid('6x6', this)">
+          <strong>6 × 6</strong>
+          <span>Mais aplicativos</span>
+        </button>
+
+      </div>
+
+      <button class="nova-primary"
+              onclick="novaNextStep(5)">
+        Continuar
+      </button>
+
+    </div>
+
+
+    <!-- ETAPA 5 -->
+
+    <div id="novaStep5"
+         class="nova-step"
+         style="display:none;">
+
+      <h2>Recursos</h2>
+
+      <p>Escolha o que deseja ativar.</p>
+
+      <div class="nova-switch-list">
+
+        <label>
+          <span>
+            <strong>Widgets</strong>
+            <small>Relógio, bateria e outros</small>
+          </span>
+
+          <input
+            type="checkbox"
+            id="novaSetupWidgets"
+            checked>
+        </label>
+
+
+        <label>
+          <span>
+            <strong>Barra de navegação</strong>
+            <small>Mostrar controles inferiores</small>
+          </span>
+
+          <input
+            type="checkbox"
+            id="novaSetupNav"
+            checked>
+        </label>
+
+
+        <label>
+          <span>
+            <strong>Animações</strong>
+            <small>Transições suaves</small>
+          </span>
+
+          <input
+            type="checkbox"
+            id="novaSetupAnimations"
+            checked>
+        </label>
+
+      </div>
+
+      <button class="nova-primary"
+              onclick="novaNextStep(6)">
+        Continuar
+      </button>
+
+    </div>
+
+
+    <!-- ETAPA 6 -->
+
+    <div id="novaStep6"
+         class="nova-step"
+         style="display:none;">
+
+      <h2>Nome do Launcher</h2>
+
+      <p>
+        Como você quer chamar seu Launcher?
+      </p>
+
+      <input
+        id="novaLauncherName"
+        class="nova-input"
+        type="text"
+        maxlength="24"
+        placeholder="NEXA Launcher"
+        value="NEXA Launcher">
+
+      <button class="nova-primary"
+              onclick="novaNextStep(7)">
+        Continuar
+      </button>
+
+    </div>
+
+
+    <!-- ETAPA 7 -->
+
+    <div id="novaStep7"
+         class="nova-step"
+         style="display:none;">
+
+      <h2>Tudo pronto</h2>
+
+      <p>
+        Confira sua configuração antes de entrar.
+      </p>
+
+      <div id="novaSetupSummary"
+           class="nova-summary">
+      </div>
+
+      <button class="nova-primary"
+              onclick="novaFinishSetup()">
+        Entrar no NEXA
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- NEXA — PAINEL DE NOTIFICAÇÕES -->
+
+<div id="nexaNotificationPanel">
+
+  <div class="nexa-modern-panel">
+
+    <div class="nexa-modern-header">
+
+      <div>
+
+        <div
+          id="nexaPanelTime"
+          class="nexa-modern-time">
+          14:31
+        </div>
+
+        <div class="nexa-modern-date">
+          Quarta-feira, 2 de dezembro
+        </div>
+
+      </div>
+
+      <button
+        class="nexa-modern-close"
+        onclick="closeNexaPanel()">
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- CONTROLES -->
+
+    <div class="nexa-modern-controls">
+
+      <button
+        class="nexa-modern-control active"
+        onclick="nexaToggleControl(this)">
+
+        <span class="nexa-modern-control-icon">
+          Wi
+        </span>
+
+        <span class="nexa-modern-control-name">
+          Wi-Fi
+        </span>
+
+      </button>
+
+
+      <button
+        class="nexa-modern-control"
+        onclick="nexaToggleControl(this)">
+
+        <span class="nexa-modern-control-icon">
+          B
+        </span>
+
+        <span class="nexa-modern-control-name">
+          Bluetooth
+        </span>
+
+      </button>
+
+
+      <button
+        class="nexa-modern-control active"
+        onclick="nexaToggleControl(this)">
+
+        <span class="nexa-modern-control-icon">
+          4G
+        </span>
+
+        <span class="nexa-modern-control-name">
+          Dados
+        </span>
+
+      </button>
+
+
+      <button
+        class="nexa-modern-control"
+        onclick="nexaToggleControl(this)">
+
+        <span class="nexa-modern-control-icon">
+          L
+        </span>
+
+        <span class="nexa-modern-control-name">
+          Lanterna
+        </span>
+
+      </button>
+
+    </div>
+
+
+    <!-- BRILHO -->
+
+    <div class="nexa-modern-brightness">
+
+      <span class="nexa-brightness-symbol"></span>
+
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value="70"
+        oninput="nexaChangeBrightness(this.value)">
+
+    </div>
+
+
+    <!-- PLAYER -->
+
+    <div class="nexa-modern-player">
+
+      <div class="nexa-player-cover"></div>
+
+      <div class="nexa-player-info">
+
+        <div class="nexa-player-title">
+          NEXA Player
+        </div>
+
+        <div class="nexa-player-subtitle">
+          Nenhuma música selecionada
+        </div>
+
+        <div class="nexa-player-buttons">
+
+          <button>
+            |
+          </button>
+
+          <button class="main">
+            >
+          </button>
+
+          <button>
+            |
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- NOTIFICAÇÕES -->
+
+    <div class="nexa-modern-section-title">
+      NOTIFICAÇÕES
+    </div>
+
+
+    <div class="nexa-modern-notification">
+
+      <div class="nexa-modern-notification-icon">
+        N
+      </div>
+
+      <div class="nexa-modern-notification-content">
+
+        <div class="nexa-modern-notification-app">
+          NEXA
+        </div>
+
+        <div class="nexa-modern-notification-text">
+          Bem-vindo ao novo NEXA.
+        </div>
+
+        <div class="nexa-modern-notification-time">
+          agora
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="nexa-modern-notification">
+
+      <div class="nexa-modern-notification-icon">
+        S
+      </div>
+
+      <div class="nexa-modern-notification-content">
+
+        <div class="nexa-modern-notification-app">
+          Sistema
+        </div>
+
+        <div class="nexa-modern-notification-text">
+          Tudo está funcionando normalmente.
+        </div>
+
+        <div class="nexa-modern-notification-time">
+          agora
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      class="nexa-modern-clear"
+      onclick="nexaClearNotifications()">
+      Limpar notificações
+    </button>
+
+  </div>
+
+</div>
+<!-- NEXA — ÁREA DO GESTO -->
+
+
+</body>
+</html>
